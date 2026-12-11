@@ -1,0 +1,10 @@
+# git-ftp 配置：DataOnline 免费主机 host.hqyyk.loc.cc
+# 放到本地仓库根目录（和 .git 同级）。
+# 密码不在这里：用 git config git-ftp.password 设置，只存在本地 .git/config 里，不会提交。
+[git-ftp]
+    url = ftp://sv66.dataonline.vn/domains/host.hqyyk.loc.cc/public_html
+    user = hosthqyy
+    jobs = 4
+    # 如果你的仓库根目录是 dataonline-portfolio，站点文件在 deploy-staging 子目录里，
+    # 把下面这行取消注释；如果仓库根目录本身就是站点文件夹，保持注释掉。
+    # syncroot = deploy-staging
