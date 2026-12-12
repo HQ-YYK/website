@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Garden-PPT：景观花园方案 PPT 与展板自动排版引擎。8 种风格 14 套可编辑模板、自部署开源视觉模型主体框避让与全自动排版审计。">
+  <meta name="theme-color" content="#0A0C0B">
+  <title>Garden-PPT · 景观方案自动排版引擎 — HQYYK 作品</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261125-3">
+  <script src="/assets/js/site-chrome.js?v=20261213-1" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261213-1">
+</head>
+<body>
+
+  <div class="container"><div id="site-topbar" data-route="作品详情" data-bg="off"></div></div>
+
+  <main>
+    <!-- 区块 1：首屏 -->
+    <section class="hero" id="top" aria-label="Garden-PPT 简介">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="badge-row">
+            <span class="pill-badge"><span class="live-dot"></span>PROJECT 04 · GARDEN-PPT</span>
+            <span class="pill-private">非公开项目 · 仅作成果展示</span>
+          </div>
+
+          <h1 class="hero-title">景观方案 PPT<br><span class="grad-text">自动排版与视觉避让引擎</span></h1>
+
+          <p class="hero-lead">
+            面向景观设计师的私有化排版工具：拖入效果图与平面图，一键生成多套风格迥异、在 WPS 与 PowerPoint 均可二次编辑的 PPTX 方案。程序只排页、裁图与体检，绝不篡改原始设计；看图模型完全开源自部署，客户图纸零外泄。
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn-solid" href="#studio">体验交互式版式台 ↓</a>
+            <span class="btn-private-note" title="该项目为私有项目，暂不公开源代码">私有仓库 · 不对外开源</span>
+          </div>
+
+          <dl class="hero-stats">
+            <div><dt>模板体系</dt><dd>8 风格 · 14 套</dd></div>
+            <div><dt>页型覆盖</dt><dd>8 类专业页型</dd></div>
+            <div><dt>视觉模型</dt><dd>开源自部署 CPU</dd></div>
+            <div><dt>兼容宿主</dt><dd>WPS &amp; PPTX</dd></div>
+          </dl>
+        </div>
+
+        <!-- 右侧：实时风格样稿预览窗 -->
+        <div class="hero-deck" aria-label="样稿预览窗口">
+          <div class="window-chrome">
+            <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="win-title">deck.pptx — 16:9 · 33.9 × 19.1 cm</span>
+            <span class="win-pill">0 ERRORS</span>
+          </div>
+
+          <div class="hero-slide-wrap">
+            <canvas id="heroSlide" width="960" height="540" aria-label="景观方案样稿预览画布"></canvas>
+          </div>
+
+          <div class="hero-deck-foot">
+            <span id="heroStyleMeta">当前风格：Jade 玉石留白 · 效果图页</span>
+            <a href="#studio">切换 8 种风格与主体框 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 区块 2：交互式版式与主体框演示台 -->
+    <section class="section" id="studio" aria-label="交互式版式演练台">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">INTERACTIVE LAYOUT STUDIO</p>
+          <h2 class="section-title">交互式版式与主体避让演示台</h2>
+          <p class="section-desc">实时切换风格家族与页型，或开启「视觉主体框叠加」，查看开源看图模型如何在裁图与排版时自动避开核心景观元素（均为程序化合成示意，不含任何真实客户素材）。</p>
+        </div>
+
+        <article class="studio-card">
+          <div class="studio-toolbar">
+            <div class="tb-group" role="tablist" aria-label="切换版式风格">
+              <button class="st-btn is-active" type="button" data-style="jade" aria-selected="true">Jade 玉石</button>
+              <button class="st-btn" type="button" data-style="ink" aria-selected="false">Ink 水墨</button>
+              <button class="st-btn" type="button" data-style="morandi" aria-selected="false">Morandi 莫兰迪</button>
+              <button class="st-btn" type="button" data-style="cinema" aria-selected="false">Cinema 宽幅</button>
+              <button class="st-btn" type="button" data-style="arch" aria-selected="false">Arch 建筑</button>
+            </div>
+
+            <div class="tb-right">
+              <div class="page-pills" role="tablist" aria-label="切换页型">
+                <button class="pg-btn is-active" type="button" data-page="render">效果图</button>
+                <button class="pg-btn" type="button" data-page="cover">封面</button>
+                <button class="pg-btn" type="button" data-page="plan">平面图</button>
+                <button class="pg-btn" type="button" data-page="gallery">材料画廊</button>
+              </div>
+
+              <label class="detect-switch" title="叠加视觉模型识别的设计主体框与数学显著点">
+                <input type="checkbox" id="detectToggle" checked>
+                <span class="sw-track"></span>
+                <span class="sw-label">视觉主体框</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="studio-body">
+            <div class="slide-stage">
+              <canvas id="studioCanvas" width="1280" height="720" aria-label="交互式 PPT 版式画布"></canvas>
+            </div>
+
+            <aside class="studio-inspector">
+              <div class="ins-block">
+                <span class="eyebrow">ACTIVE TEMPLATE</span>
+                <h3 id="insStyleName">Jade · 玉石留白</h3>
+                <p id="insStyleDesc">青灰宣纸底色搭配细线条边框与竖向留白，适合东方庭院与水景效果图展示。</p>
+              </div>
+
+              <dl class="audit-grid">
+                <div><dt>PAGE TYPE</dt><dd id="roPageType">render</dd></div>
+                <div><dt>CROP POLICY</dt><dd id="roCrop">SUBJECT-SAFE</dd></div>
+                <div><dt>OVERLAP</dt><dd class="is-ok">0 COLLISIONS</dd></div>
+                <div><dt>LEGIBILITY</dt><dd class="is-ok">PASS (AA+)</dd></div>
+              </dl>
+
+              <div class="ins-block">
+                <span class="eyebrow">DETECTION LEGEND</span>
+                <ul class="legend-list">
+                  <li><span class="lg-dot lg-red"></span>红框：开源看图模型识别的设计主体（排版禁止裁切与压字）</li>
+                  <li><span class="lg-dot lg-blue"></span>蓝圈：程序计算的视觉显著重心（用于无模型回退参考）</li>
+                  <li><span class="lg-dot lg-gold"></span>金线：安全版心与文字基线网格（WPS / PPTX 原生可编辑）</li>
+                </ul>
+              </div>
+
+              <div class="ins-block ins-pipeline">
+                <span class="eyebrow">GENERATION PIPELINE</span>
+                <ol class="pipe-steps">
+                  <li><strong>01 · 目录扫描</strong><span>按子文件夹自动识别封面、平面与分区</span></li>
+                  <li><strong>02 · 主体探测</strong><span>私有服务器缓存主体框，出稿零等待</span></li>
+                  <li><strong>03 · 双端输出</strong><span>同时生成 Windows 与 Mac 字体版 PPTX</span></li>
+                  <li><strong>04 · 渲染审计</strong><span>自动回检碰撞、溢出与对比度（0 errors）</span></li>
+                </ol>
+              </div>
+            </aside>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 区块 3：核心能力 Bento Grid -->
+    <section class="section" aria-label="核心能力">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">ENGINEERING HIGHLIGHTS</p>
+          <h2 class="section-title">把景观排版的审美规则写成确定性引擎</h2>
+        </div>
+
+        <div class="bento-grid">
+          <article class="b-card span-6">
+            <span class="b-index">01 / MULTI-STYLE ENGINE</span>
+            <h3>8 种风格 · 14 套可编辑模板</h3>
+            <p>内置 Jade 玉石、Ink 水墨、Morandi 莫兰迪、Cinema 宽幅、Arch 建筑、Airy 通透、Fang 方格、Shards 几何等版式体系。每次输出自动生成 Windows 与 Mac 字体双版本 <code>deck.pptx</code>，仅使用 WPS 与 PowerPoint 共同支持的原生特性，打开即可直接微调文字与图片。</p>
+          </article>
+
+          <article class="b-card span-6">
+            <span class="b-index">02 / SUBJECT-AWARE CROPPING</span>
+            <h3>开源视觉模型主体避让</h3>
+            <p>通过私有服务器部署的开源看图模型（<code>llama.cpp</code> CPU 推理）提前框出每张效果图中的建筑、水景、乔木与小品等核心设计元素；排版与裁图阶段只读本地缓存，保证画面重点绝不被裁切、文字绝不压住主体；平面图严格锁定禁止裁切。</p>
+          </article>
+
+          <article class="b-card span-4">
+            <span class="b-index">03 / SMART MANIFEST</span>
+            <h3>文件夹即目录，支持 AI 分区建议</h3>
+            <p>按区域子文件夹放图即可自动生成 <code>manifest.json</code>；若图片混放，可一键调用看图模型建议分区（入户、侧院、材料画廊等）并标示待确认，结果自动缓存复用。</p>
+          </article>
+
+          <article class="b-card span-4">
+            <span class="b-index">04 / AUTOMATED AUDIT</span>
+            <h3>全链路排版体检与 WPS 回检</h3>
+            <p>内置几何碰撞检测、字号自适配（<code>textfit</code>）、可读性对比度检查（<code>legibility</code>）与色彩和谐度评估（<code>harmony</code>），并支持调用 WPS 实际导出图做二次渲染审计，确保零重叠零截断。</p>
+          </article>
+
+          <article class="b-card span-4">
+            <span class="b-index">05 / ZERO DATA LEAK</span>
+            <h3>客户图纸零外泄架构</h3>
+            <p>所有客户参考稿、效果图与文案均不入代码库、不经任何第三方商业模型 API；推理完全跑在自有服务器上，设计师电脑无需安装大模型，兼顾隐私与轻量体验。</p>
+          </article>
+
+          <article class="b-card span-12 b-card-row">
+            <div>
+              <span class="b-index">06 / ROADMAP &amp; STACK</span>
+              <h3>从方案 PPTX 到 A1 / A0 展板 PDF</h3>
+              <p>已完成模板拆解、8 风格 14 套排版引擎、自部署视觉主体框接入与智能分区建议，正持续推进本地可视化界面与大幅面 A1 / A0 展板 PDF 导出能力。</p>
+            </div>
+            <ul class="tech-tags">
+              <li>Python 3.12</li>
+              <li>python-pptx</li>
+              <li>PyMuPDF</li>
+              <li>NumPy</li>
+              <li>llama.cpp Vision</li>
+              <li>WPS / PPTX Audit</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-copy">HQYYK © 2026</span>
+      <nav class="footer-links" aria-label="站内导航">
+        <a href="/">返回主页</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="/blog/">博客</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="/tools/">工具</a>
+        <a class="to-top" href="#top">↑ 顶部</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="main.js?v=20261213-1"></script>
+</body>
+</html>

@@ -14,10 +14,10 @@
 │   ├── works.json              # 作品列表配置
 │   └── tools.json              # 工具列表配置
 ├── works/                      # 各作品独立详情页
-│   ├── landscape-ai-studio/    # 01 · Landscape-AI-Studio（可控局部重绘工作流）
-│   ├── cloudhub/               # 02 · CloudHub（私人云盘）
-│   ├── agent-studio/           # 03 · Agent-Studio（本地多模型工作流编排）
-│   └── magpie-plugin-today/    # 04 · magpie-plugin-today（Today AI 双端插件）
+│   ├── cloudhub/               # 01 · CloudHub（私人云盘）
+│   ├── agent-studio/           # 02 · Agent-Studio（本地多模型工作流编排）
+│   ├── magpie-plugin-today/    # 03 · magpie-plugin-today（Today AI 双端插件）
+│   └── tangnuomiyuan/          # 04 · 糖糯蜜园工作台（非公开项目展示 + 导览页）
 ├── tools/                      # 常用软件下载与使用指南（含 guides/）
 ├── blog/                       # 博客模块（PHP + MySQL）
 ├── .git-ftp-config             # git-ftp 部署配置
@@ -39,10 +39,10 @@ python -m http.server 8000
 然后在浏览器访问：
 
 - 主页：`http://127.0.0.1:8000/`
+- CloudHub：`http://127.0.0.1:8000/works/cloudhub/`
 - Agent-Studio：`http://127.0.0.1:8000/works/agent-studio/`
 - magpie-plugin-today：`http://127.0.0.1:8000/works/magpie-plugin-today/`
-- Landscape-AI-Studio：`http://127.0.0.1:8000/works/landscape-ai-studio/`
-- CloudHub：`http://127.0.0.1:8000/works/cloudhub/`
+- 糖糯蜜园工作台：`http://127.0.0.1:8000/works/tangnuomiyuan/`（导览页：`/works/tangnuomiyuan/tour.html`）
 - 工具页：`http://127.0.0.1:8000/tools/`
 
 ### 方式二：Node.js

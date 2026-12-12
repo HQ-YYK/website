@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="糖糯蜜园工作台（tang·nuomi·yuan）：面向景观设计团队的一体化本地桌面工作台，整合项目中心、园景造价、手机扫码确认、定额库、园景 PPT 自动排版与双猫桌宠。">
+  <meta name="theme-color" content="#0A0C0B">
+  <title>糖糯蜜园工作台 · 景观一体化桌面端 — HQYYK 作品</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261125-3">
+  <script src="/assets/js/site-chrome.js?v=20261213-1" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261213-2">
+</head>
+<body>
+
+  <div class="container"><div id="site-topbar" data-route="作品详情" data-bg="off"></div></div>
+
+  <main>
+    <!-- 区块 1：首屏 -->
+    <section class="hero" id="top" aria-label="糖糯蜜园工作台简介">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="badge-row">
+            <span class="pill-badge"><span class="live-dot"></span>PROJECT 04 · TANG·NUOMI·YUAN</span>
+            <span class="pill-private">非公开项目 · 仅作成果展示</span>
+          </div>
+
+          <h1 class="hero-title">糖糯蜜园工作台<br><span class="grad-text">造价 · 方案 PPT · 双猫桌宠一体化</span></h1>
+
+          <p class="hero-lead">
+            面向景观设计团队的一体化本地桌面端（Electron + FastAPI + React 19 + SQLite）。整合多层项目中心、园景造价与实时算价、局域网手机扫码客户确认、定额库与构造层组合、6 步自动排版园景 PPT 以及「汤圆 &amp; 糯米」双猫桌面伴侣；所有数据保存在本地，零外泄。
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn-solid" href="tour.html">进入交互式导览页 →</a>
+            <a class="btn-outline" href="#modules">浏览六大核心模块 ↓</a>
+            <span class="btn-private-note" title="该项目为私有项目，不对外公开源码仓库">私有项目 · 不公开源码</span>
+          </div>
+
+          <dl class="hero-stats">
+            <div><dt>桌面架构</dt><dd>Electron + FastAPI</dd></div>
+            <div><dt>前端栈</dt><dd>React 19 + TS</dd></div>
+            <div><dt>数据存储</dt><dd>本地 SQLite</dd></div>
+            <div><dt>质量保障</dt><dd>71 项自动测试</dd></div>
+          </dl>
+        </div>
+
+        <!-- 右侧：真实界面快切预览窗 -->
+        <div class="hero-window" aria-label="工作台界面预览">
+          <div class="window-chrome">
+            <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="win-title" id="previewTitle">园景造价工作台 · 实时算价</span>
+            <a class="win-tour-link" href="tour.html">全屏导览 ↗</a>
+          </div>
+
+          <div class="preview-tabs" role="tablist" aria-label="快速切换界面预览">
+            <button class="pv-tab is-active" type="button" data-img="images/01_workbench.png" data-title="园景造价工作台 · 实时算价" aria-selected="true">园景造价</button>
+            <button class="pv-tab" type="button" data-img="images/02_qr_modal.png" data-title="局域网手机扫码 · 自动跳过 VPN 网卡" aria-selected="false">手机扫码</button>
+            <button class="pv-tab" type="button" data-img="images/05_client_share.png" data-title="客户确认页 · 自动隐藏内部成本与毛利" aria-selected="false">客户确认页</button>
+            <button class="pv-tab" type="button" data-img="images/03_catalog.png" data-title="定额库维护 · A~E 五大工程分类树" aria-selected="false">定额库</button>
+            <button class="pv-tab" type="button" data-img="images/04_assemblies.png" data-title="构造层组合 · 按面积一键展开做法" aria-selected="false">构造层</button>
+            <button class="pv-tab" type="button" data-img="images/06_ppt_studio.png" data-title="园景 PPT 工作台 · 6 步自动排版" aria-selected="false">园景 PPT</button>
+          </div>
+
+          <div class="preview-frame">
+            <img id="previewImg" src="images/01_workbench.png" alt="糖糯蜜园工作台界面预览" loading="eager">
+          </div>
+
+          <div class="preview-foot">
+            <span>截图均为内置示例数据（不含真实客户信息）</span>
+            <a href="tour.html">打开 7 步产品导览页 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 区块 2：导览页快捷入口带 -->
+    <section class="section tour-banner-sec" aria-label="产品导览入口">
+      <div class="container">
+        <div class="tour-banner">
+          <div class="tb-copy">
+            <span class="eyebrow">INTERACTIVE PRODUCT TOUR</span>
+            <h2>想一步步完整体验每个界面与功能？</h2>
+            <p>打开专属交互式导览页，按 7 个场景顺序逐屏浏览：园景造价 → 局域网扫码 → 客户确认页 → 定额库 → 构造层组合 → 园景 PPT 排版 → 「汤圆 &amp; 糯米」双猫桌宠互动实验室。</p>
+          </div>
+          <a class="btn-solid btn-lg" href="tour.html">立即开始 7 步导览 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 区块 3：六大核心模块 Bento Grid -->
+    <section class="section" id="modules" aria-label="六大核心模块">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">CORE MODULES</p>
+          <h2 class="section-title">一个桌面窗口，覆盖景观设计全流程</h2>
+        </div>
+
+        <div class="bento-grid">
+          <article class="b-card span-6">
+            <span class="b-index">01 / GARDEN QUOTE</span>
+            <h3>园景造价与实时算价</h3>
+            <p>支持一楼花园 / 屋顶花园模板与 AI 引导快速建单；修改数量或单价实时计算行合计、分区小计、工程总造价与毛利率。内建「演示模式」当面给客户讲方案时一键隐藏成本与毛利，支持经济 / 标准 / 升级三档方案、版本快照对比与 Excel / PDF 自动命名导出。</p>
+          </article>
+
+          <article class="b-card span-6">
+            <span class="b-index">02 / LAN QR &amp; CLIENT CONFIRM</span>
+            <h3>手机扫码与客户确认页</h3>
+            <p>电脑与手机同 Wi-Fi 下点击右上角「手机扫码」，自动识别局域网真实 IP 并跳过 VPN 虚拟网卡。客户用微信或浏览器扫码即看专属确认页——自动屏蔽内部成本与毛利，突出展示工程量、单价与总价，支持在线勾选增项并确认。</p>
+          </article>
+
+          <article class="b-card span-4">
+            <span class="b-index">03 / CATALOG &amp; ASSEMBLIES</span>
+            <h3>定额库与构造层组合</h3>
+            <p>所有定额与做法沉淀在本机 SQLite，维护一次全局复用。按 A 基础 / B 水景 / C 硬景 / D 植物 / E 水电树状分类，构造层组合输入面积即可一键展开全套施工子目。</p>
+          </article>
+
+          <article class="b-card span-4">
+            <span class="b-index">04 / GARDEN PPT STUDIO</span>
+            <h3>园景 PPT 6 步自动排版</h3>
+            <p>拖入效果图与平面图文件夹自动识别封面与平面，经「导入 → 分区 → 目录 → 文案 → 风格预览 → 导出」6 步流水线，支持多套视觉风格 SVG 实时预览并导出 Win / Mac 双版本可编辑 <code>.pptx</code>。</p>
+          </article>
+
+          <article class="b-card span-4">
+            <span class="b-index">05 / WORKBENCH &amp; BACKUP</span>
+            <h3>项目中心、CloudHub 与自动备份</h3>
+            <p>支持多层自定义目录、30 天自动清理垃圾箱与 CloudHub 私有云盘入口；每次启动基于 SHA-256 增量检测自动静默备份数据库（滚动保留最近 30 份），并支持缓存上限与 TTL 管理。</p>
+          </article>
+
+          <article class="b-card span-12 b-card-row">
+            <div>
+              <span class="b-index">06 / DESKTOP PETS · TANGYUAN &amp; NUOMI</span>
+              <h3>内置双猫桌面伴侣（汤圆 &amp; 糯米）</h3>
+              <p>独立透明 Electron 桌宠模块：银渐层立耳「汤圆」与浅银白折耳「糯米」可在屏幕上自主散步与自由拖动；凑近自动触发双向互舔与呼噜声，点击随机触发财神装扮送发财、露肚皮打滚、伸懒腰，还藏有 10 分钟「追逐打架」彩蛋与右键点播菜单。</p>
+            </div>
+            <ul class="tech-tags">
+              <li>Electron 35</li>
+              <li>React 19 + TS</li>
+              <li>Tailwind CSS v4</li>
+              <li>Python FastAPI</li>
+              <li>SQLite</li>
+              <li>python-pptx</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-copy">HQYYK © 2026</span>
+      <nav class="footer-links" aria-label="站内导航">
+        <a href="tour.html">产品导览页</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="/">返回主页</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="/blog/">博客</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="/tools/">工具</a>
+        <a class="to-top" href="#top">↑ 顶部</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="main.js?v=20261213-2"></script>
+</body>
+</html>

@@ -1,28 +1,8 @@
 {
   "works": [
     {
-      "id": "landscape-ai-studio",
-      "num": "01",
-      "title": "Landscape-AI-Studio",
-      "subtitle": "LANDSCAPE-AI-STUDIO",
-      "description": "可控局部编辑链路：基于 Canvas 掩膜绘制与像素级羽化融合回贴，在保持全局构图的前提下，对选区进行可控的局部重绘与无缝衔接。",
-      "tags": [
-        "Canvas 2D",
-        "Mask Feathering",
-        "Multimodal Workflow"
-      ],
-      "links": {
-        "github": "https://github.com/HQ-YYK",
-        "demo": null,
-        "detail": "/works/landscape-ai-studio/"
-      },
-      "accent": "#38BDF8",
-      "visible": true,
-      "order": 1
-    },
-    {
       "id": "cloudhub",
-      "num": "02",
+      "num": "01",
       "title": "cloudhub",
       "subtitle": "CLOUDHUB",
       "description": "个人云端工作台，提供云盘目录浏览与文件管理。技术栈 React 19 + TypeScript + Vite，后端基于 Cloudflare Pages Functions + D1。",
@@ -39,11 +19,11 @@
       },
       "accent": "#38BDF8",
       "visible": true,
-      "order": 2
+      "order": 1
     },
     {
       "id": "agent-studio",
-      "num": "03",
+      "num": "02",
       "title": "Agent-Studio",
       "subtitle": "AGENT-STUDIO",
       "description": "本地多 AI 模型可视化编排工作台。支持流水线、审查打回、人工关卡与委派四种连线，内置客户数据污点追踪、目录权限校验与 SQLite 断点续跑。",
@@ -60,11 +40,11 @@
       },
       "accent": "#10B981",
       "visible": true,
-      "order": 3
+      "order": 2
     },
     {
       "id": "magpie-plugin-today",
-      "num": "04",
+      "num": "03",
       "title": "magpie-plugin-today",
       "subtitle": "MAGPIE-PLUGIN-TODAY",
       "description": "Today AI 国内站（todayai.cn）+ 国际站（today.ai）双端插件。浏览器一键隔离登录、真 WebSocket 流式推送与原生 tool_calls 工具调用，纯 Node ESM 零依赖。",
@@ -80,6 +60,27 @@
         "detail": "/works/magpie-plugin-today/"
       },
       "accent": "#38BDF8",
+      "visible": true,
+      "order": 3
+    },
+    {
+      "id": "tangnuomiyuan",
+      "num": "04",
+      "title": "糖糯蜜园工作台",
+      "subtitle": "TANG·NUOMI·YUAN · PRIVATE",
+      "description": "面向景观设计团队的一体化本地桌面工作台（非公开项目）。整合园景造价实时算价、局域网手机扫码确认、定额库与构造层组合、园景 PPT 自动排版及双猫桌面伴侣。",
+      "tags": [
+        "Electron",
+        "React 19",
+        "FastAPI",
+        "非公开展示"
+      ],
+      "links": {
+        "github": null,
+        "demo": "/works/tangnuomiyuan/tour.html",
+        "detail": "/works/tangnuomiyuan/"
+      },
+      "accent": "#34D399",
       "visible": true,
       "order": 4
     }
