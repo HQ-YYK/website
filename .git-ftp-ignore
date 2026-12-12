@@ -2,7 +2,7 @@
 # 服务器上的 blog/config.php 有真实数据库密码，本地是占位符，盖了博客就挂
 blog/config.php
 # 作品和工具数据在管理后台改的内容存在服务器这份里，本地盖过去会丢
-data/works.json
+# data/works.json
 data/tools.json
 # git-ftp 自身的配置文件，不用传到网站上
 .git-ftp-config
