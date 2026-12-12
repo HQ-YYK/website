@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clash Verge Rev：导入订阅、选节点、开系统代理 · 常用软件</title>
+<link rel="stylesheet" href="/assets/css/site.css?v=20261125-3">
+<script src="/assets/js/site-chrome.js?v=20261213-1" defer></script>
+<link rel="stylesheet" href="../guide.css?v=20261125-3">
+</head>
+<body>
+<main class="wrap">
+  <div id="site-topbar" data-route="教程"></div>
+  <p class="back"><a href="/tools/">← 返回常用软件</a></p>
+  <p class="eyebrow">图文教程 · 代理客户端</p>
+  <h1>Clash Verge Rev：导入订阅、选节点、开系统代理</h1>
+  <ul class="meta">
+    <li>约 <b>5 分钟</b></li>
+    <li>平台 <b>Windows / macOS</b></li>
+    <li>难度 <b>入门</b></li>
+  </ul>
+  <p class="lede">Clash Verge Rev 是现在最常用的桌面 Clash 客户端。整个过程就四步：装好、导入订阅、选节点、打开系统代理，浏览器就能用了。</p>
+
+  <section class="step" style="--d:.05s">
+    <div class="step-head"><span class="step-num">1</span><h2>下载安装</h2></div>
+    <p>从本站<a href="/tools/">常用软件</a>页面下载 Clash Verge Rev：Windows 下 <code>.exe</code> 安装包，macOS 按芯片选 Apple Silicon 或 Intel 的 <code>.dmg</code>。</p>
+    <ol>
+      <li>Windows：双击安装包，一路下一步即可。</li>
+      <li>macOS：打开 dmg，把图标拖进「应用程序」文件夹。</li>
+    </ol>
+    <div class="tip"><b>提示：</b>macOS 第一次打开如果提示“无法验证开发者”，去「系统设置 → 隐私与安全性」点「仍要打开」就行。</div>
+  </section>
+
+  <section class="step" style="--d:.1s">
+    <div class="step-head"><span class="step-num">2</span><h2>导入订阅</h2></div>
+    <p>打开 Clash Verge Rev，点左侧的「订阅」，再点右上角的「新建」，把你的订阅链接粘贴进去，点「导入」。导入成功后，订阅列表里会出现一条新配置，点它旁边的刷新按钮可以更新节点。</p>
+    <figure>
+      <img src="../img/verge-verge_import.png" alt="Clash Verge Rev 订阅导入界面">
+      <figcaption>订阅页：新建订阅，粘贴链接后导入</figcaption>
+    </figure>
+    <figure>
+      <img src="../img/verge-airport_import.webp" alt="从订阅链接导入节点">
+      <figcaption>导入后会自动拉取节点列表</figcaption>
+    </figure>
+    <div class="warn"><b>注意：</b>订阅链接是你的私人凭证，不要发给别人，也不要截图发到公开地方。</div>
+  </section>
+
+  <section class="step" style="--d:.15s">
+    <div class="step-head"><span class="step-num">3</span><h2>选择节点和模式</h2></div>
+    <p>点左侧的「代理」，展开策略组，挑一个节点点一下选中。第一次用建议选延迟低的（数字越小越快），或者直接用策略组默认的自动选择。</p>
+    <p>模式一般用「规则」：国内网站直连，国外网站走代理，速度和流量都划算。</p>
+    <figure>
+      <img src="../img/verge-verge_proxy.png" alt="Clash Verge Rev 代理节点选择界面">
+      <figcaption>代理页：展开策略组，选中一个节点</figcaption>
+    </figure>
+  </section>
+
+  <section class="step" style="--d:.2s">
+    <div class="step-head"><span class="step-num">4</span><h2>打开系统代理</h2></div>
+    <p>回到主页，把「系统代理」开关打开。开关打开后，浏览器里的流量会自动走代理，不用再改浏览器设置。</p>
+    <figure>
+      <img src="../img/verge-verge_enable_sysproxy.png" alt="Clash Verge Rev 开启系统代理">
+      <figcaption>主页：打开「系统代理」开关</figcaption>
+    </figure>
+    <div class="tip"><b>系统代理 vs TUN 模式：</b>日常上网用系统代理就够了。游戏、命令行这些不走系统代理的程序，才需要开 TUN 模式（会安装虚拟网卡，第一次开要确认系统权限）。</div>
+  </section>
+
+  <section class="step" style="--d:.25s">
+    <div class="step-head"><span class="step-num">5</span><h2>验证一下</h2></div>
+    <p>打开浏览器，访问一个境外网站，能打开就说明通了。如果打不开：先回「代理」页换一个节点试试，再点「订阅」里的刷新按钮更新一次订阅，还不行就看下面的常见问题。</p>
+  </section>
+
+  <section class="faq">
+    <h2>常见问题</h2>
+    <details>
+      <summary>订阅导入失败 / 拉不到节点</summary>
+      <p>先检查订阅链接是不是复制全了（前后不要多空格），再换个网络重试。如果一直失败，可能是订阅本身过期了，找提供订阅的地方确认一下。</p>
+    </details>
+    <details>
+      <summary>节点全是红色 / 延迟测不出来</summary>
+      <p>节点可能已经失效。点「订阅」刷新一次，更新到最新节点列表；如果还是全红，换个订阅或者等提供方恢复。</p>
+    </details>
+    <details>
+      <summary>系统代理开了，浏览器还是打不开</summary>
+      <p>依次检查：① 系统代理开关是不是真的开着；②「代理」页有没有选中节点；③ 关掉浏览器重开（有的浏览器要重启才读新代理设置）；④ 换个节点试试。</p>
+    </details>
+    <details>
+      <summary>想让它开机自动启动</summary>
+      <p>「设置」里有「开机自启」开关，打开就行。也可以在设置里打开「静默启动」，开机后只在托盘里运行，不弹窗口。</p>
+    </details>
+  </section>
+
+  <div id="tool-downloads" data-tool-id="clash-verge"></div>
+  <script src="/tools/tool-downloads.js?v=20261125"></script>
+
+  <footer>
+    <p>截图来源：Clash Verge Rev 官方文档（<a href="https://clash-verge-rev.github.io/guide/quickstart.html" target="_blank" rel="noopener">快速入门</a>）。安装包在<a href="/tools/">常用软件</a>页面下载。</p>
+    <p><a href="/tools/">← 返回常用软件</a>　·　教程更新于 2026-11-23</p>
+  </footer>
+</main>
+</body>
+</html>

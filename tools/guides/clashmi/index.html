@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClashMi（iOS）：非国区 ID 下载、导入订阅、连上 · 常用软件</title>
+<link rel="stylesheet" href="/assets/css/site.css?v=20261125-3">
+<script src="/assets/js/site-chrome.js?v=20261213-1" defer></script>
+<link rel="stylesheet" href="../guide.css?v=20261125-3">
+</head>
+<body>
+<main class="wrap">
+  <div id="site-topbar" data-route="教程"></div>
+  <p class="back"><a href="/tools/">← 返回常用软件</a></p>
+  <p class="eyebrow">图文教程 · 代理客户端 · iOS</p>
+  <h1>ClashMi（iOS）：非国区 ID 下载、导入订阅、连上</h1>
+  <ul class="meta">
+    <li>约 <b>4 分钟</b></li>
+    <li>平台 <b>iOS 15+</b></li>
+    <li>难度 <b>入门</b></li>
+  </ul>
+  <p class="lede">ClashMi 是免费的 iPhone 代理客户端，开源 mihomo 内核。装上、导入订阅、打开开关就能用。</p>
+
+  <section class="step" style="--d:.05s">
+    <div class="step-head"><span class="step-num">1</span><h2>用非国区 Apple ID 下载</h2></div>
+    <p>ClashMi 不在国区 App Store 上架。先在 App Store 里切换到非国区 Apple ID（只在 App Store 内切换，不动 iCloud 账号），搜 <strong>Clash Mi</strong>，认准这个猫头鹰图标下载：</p>
+    <figure class="portrait">
+      <img src="../img/clashmi-1.png" alt="ClashMi 应用图标">
+      <figcaption>ClashMi 图标。下载免费，开发者 SUPERNOVA NEBULA LLC</figcaption>
+    </figure>
+    <div class="tip"><b>提示：</b>下好后可以把 App Store 切回自己的账号，App 照常用。</div>
+  </section>
+
+  <section class="step" style="--d:.1s">
+    <div class="step-head"><span class="step-num">2</span><h2>导入订阅</h2></div>
+    <p>打开 ClashMi，点「我的配置」，再点右上角的 <strong>+</strong>：</p>
+    <figure class="portrait">
+      <img src="../img/clashmi-4.png" alt="我的配置页面，右上角有 + 按钮">
+      <figcaption>「我的配置」页面：点右上角 + 添加配置</figcaption>
+    </figure>
+    <p>选「添加配置链接」，把订阅链接粘贴到「配置链接/内容」框里，备注随便填一个名字，点右上角 ✓ 保存：</p>
+    <figure class="portrait">
+      <img src="../img/clashmi-3.png" alt="添加配置链接页面">
+      <figcaption>粘贴订阅链接，备注填个名字，点 ✓ 保存</figcaption>
+    </figure>
+    <div class="warn"><b>注意：</b>订阅链接是你的私人凭证，不要发给别人，也不要截图发到公开地方。</div>
+  </section>
+
+  <section class="step" style="--d:.15s">
+    <div class="step-head"><span class="step-num">3</span><h2>打开连接</h2></div>
+    <p>回到主界面，确认「我的配置」里已经选中你刚导入的订阅，模式保持默认的「规则」，然后打开顶部开关：</p>
+    <figure class="portrait">
+      <img src="../img/clashmi-5.png" alt="主界面，箭头指向连接开关">
+      <figcaption>打开顶部开关。首次开启会弹 VPN 配置授权，点「允许」</figcaption>
+    </figure>
+    <p>开关变绿、显示「已连接」就成功了。主界面长这样：</p>
+    <figure class="portrait">
+      <img src="../img/clashmi-2.png" alt="ClashMi 主界面，已连接状态">
+      <figcaption>已连接：能看到上下行速度、模式和当前节点</figcaption>
+    </figure>
+  </section>
+
+  <section class="step" style="--d:.2s">
+    <div class="step-head"><span class="step-num">4</span><h2>选节点与验证</h2></div>
+    <p>点「代理」能看到全部节点和延迟，点一个就能切换；想偷懒就用「自动选择」，让它自己挑最快的。打开浏览器搜一下「ip」，显示的地址变成节点所在地区就成功了。</p>
+    <p>三种模式：<strong>规则</strong>（日常用，只代理国外流量）、<strong>全局</strong>（所有流量都走代理）、<strong>直连</strong>（全不走，等于关掉）。</p>
+  </section>
+
+  <section class="faq">
+    <h2>常见问题</h2>
+    <details>
+      <summary>App Store 搜不到 ClashMi</summary>
+      <p>说明当前 Apple ID 是国区。去 App Store → 点右上角头像 → 退出登录，换非国区账号再搜。只换 App Store 的登录，不影响 iCloud 和手机里的其他内容。</p>
+    </details>
+    <details>
+      <summary>订阅导入后没有节点</summary>
+      <p>先点配置旁边的刷新按钮重新拉取；还是空就检查订阅链接有没有复制全。免费订阅的节点死得很快，换个订阅源试试。</p>
+    </details>
+    <details>
+      <summary>显示已连接但打不开网页</summary>
+      <p>先换个节点；再检查模式是不是误选了「直连」。还不行就把配置删了重新导入一次。</p>
+    </details>
+    <details>
+      <summary>ClashMi 和 Shadowrocket 选哪个</summary>
+      <p>ClashMi 免费、开源，日常够用；Shadowrocket 收费（$2.99），规则和脚本功能更强。刚入门先用 ClashMi，不够用了再考虑付费的。</p>
+    </details>
+  </section>
+
+  <div id="tool-downloads" data-tool-id="clashmi"></div>
+  <script src="/tools/tool-downloads.js?v=20261125"></script>
+
+  <footer>
+    <p>截图来源：Ermao 教程站 ClashMi 文章（ermao.net）。App Store 链接在<a href="/tools/">常用软件</a>页面 iOS 专区。</p>
+    <p><a href="/tools/">← 返回常用软件</a>　·　教程更新于 2026-11-23</p>
+  </footer>
+</main>
+</body>
+</html>

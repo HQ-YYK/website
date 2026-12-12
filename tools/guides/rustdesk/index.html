@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RustDesk 接入自建服务器 · 常用软件</title>
+<link rel="stylesheet" href="/assets/css/site.css?v=20261125-3">
+<script src="/assets/js/site-chrome.js?v=20261213-1" defer></script>
+<link rel="stylesheet" href="../guide.css?v=20261125-3">
+</head>
+<body>
+<main class="wrap">
+  <div id="site-topbar" data-route="教程"></div>
+  <p class="back"><a href="/tools/">← 返回常用软件</a></p>
+  <p class="eyebrow">图文教程 · 远程桌面</p>
+  <h1>RustDesk 接入自建服务器</h1>
+  <ul class="meta">
+    <li>约 <b>5 分钟</b></li>
+    <li>平台 <b>Windows / macOS / Android / iOS</b></li>
+    <li>难度 <b>入门</b></li>
+  </ul>
+  <p class="lede">RustDesk 是开源远程桌面。装上、填好自建服务器的地址和 Key，输对方 ID 就能连。不走官方中继，速度和隐私都握在自己手里。</p>
+
+  <section class="step" style="--d:.05s">
+    <div class="step-head"><span class="step-num">1</span><h2>下载安装</h2></div>
+    <p>从本站<a href="/tools/">常用软件</a>页面下载 RustDesk：Windows 用 exe（可直接运行，点「安装」装进系统更稳定），macOS 按芯片选 aarch64（M 系列）或 x86_64（Intel）的 dmg，Android 用 APK。装好打开，主界面显示你的 ID 和一次性密码：</p>
+    <figure>
+      <img src="../img/rustdesk-main.jpg" alt="RustDesk 主界面：显示本机 ID 和密码">
+      <figcaption>主界面：左边是你的 ID 和密码（别人连你时用），右边输入对方 ID 发起连接</figcaption>
+    </figure>
+  </section>
+
+  <section class="step" style="--d:.1s">
+    <div class="step-head"><span class="step-num">2</span><h2>填自建服务器</h2></div>
+    <p>点主界面右上角「设置」（齿轮图标）→「网络」，填这三项：</p>
+    <ul>
+      <li><strong>ID 服务器</strong>：填服务器地址（问站长要，格式是域名或 IP）</li>
+      <li><strong>中继服务器</strong>：和 ID 服务器填同一个地址</li>
+      <li><strong>Key</strong>：填服务器的公钥（同样问站长要）</li>
+    </ul>
+    <p>填完点确定，回到主界面，底部状态显示「就绪」就是连上服务器了。</p>
+    <div class="warn"><b>注意：</b>Key 别外传。它是这台服务器的通行证，知道 Key 才能用它当中继，泄露了等于服务器白给别人用。</div>
+  </section>
+
+  <section class="step" style="--d:.15s">
+    <div class="step-head"><span class="step-num">3</span><h2>发起连接</h2></div>
+    <p>在主界面右侧输入对方的 ID，点「连接」。对方 RustDesk 开着且状态就绪，就会弹出密码框：输入对方告诉你的密码（主界面显示的一次性密码，或对方在设置里改的固定密码），点确定就能看到对方桌面了。</p>
+    <p>首次连接对方屏幕上会弹确认框，对方点「接受」后连接才建立；想无人值守，让对方在设置 → 安全里设固定密码并允许免确认。</p>
+  </section>
+
+  <section class="step" style="--d:.2s">
+    <div class="step-head"><span class="step-num">4</span><h2>常用操作</h2></div>
+    <p>连接成功后，顶部工具栏可以：切画质（流畅/高清）、传文件、开聊天、调分辨率。传文件直接拖进窗口就行，比微信传大文件方便得多。</p>
+    <p>想让别人随时能连你：保持 RustDesk 开着，在设置 → 安全里设一个固定密码，别关电脑就行。</p>
+  </section>
+
+  <section class="faq">
+    <h2>常见问题</h2>
+    <details>
+      <summary>底部一直显示「未就绪」</summary>
+      <p>先检查三项有没有填错：地址少个字母、Key 多个空格都会连不上。再确认服务器本身在运行（问站长），以及你的网络能访问到服务器。</p>
+    </details>
+    <details>
+      <summary>能连上服务器，但连不上对方</summary>
+      <p>对方的 RustDesk 必须开着且同样显示「就绪」，两边必须填同一个服务器。对方如果也显示未就绪，先按上一条排查。</p>
+    </details>
+    <details>
+      <summary>iOS 能用吗</summary>
+      <p>能，但 iPhone/iPad 上的 RustDesk 只能控制别人，不能被别人控制（系统限制）。当被控端请用 Windows、macOS、Linux 或 Android。</p>
+    </details>
+    <details>
+      <summary>不填自建服务器能直接用吗</summary>
+      <p>能，默认走 RustDesk 官方公共服务器，装好就能连。填自建服务器的好处是更快、更稳、数据不经过第三方。</p>
+    </details>
+  </section>
+
+  <div id="tool-downloads" data-tool-id="rustdesk"></div>
+  <script src="/tools/tool-downloads.js?v=20261125"></script>
+
+  <footer>
+    <p>截图来源：RustDesk GitHub 仓库（README 主界面图）。安装包在<a href="/tools/">常用软件</a>页面下载。本站不提供服务器地址与 Key，请向站长索取。</p>
+    <p><a href="/tools/">← 返回常用软件</a>　·　教程更新于 2026-11-23</p>
+  </footer>
+</main>
+</body>
+</html>

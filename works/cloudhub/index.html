@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="CloudHub：给小圈子用的私人云盘。无公开注册，管理员也读不到你的文件；跑在 Cloudflare Pages 免费套餐上，零服务器、零运维。React 19 + Vite + Pages Functions + D1。">
+  <meta name="theme-color" content="#070B18">
+  <title>CloudHub · 私人云盘 — HQYYK 作品</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261125-3">
+  <script src="/assets/js/site-chrome.js?v=20261213-1" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261125-3">
+</head>
+<body>
+
+  <!-- 顶栏与背景走全站共享组件（/assets/js/site-chrome.js），不要在这里另写 -->
+  <div class="wrap"><div id="site-topbar" data-route="作品详情"></div></div>
+
+  <main>
+    <!-- ══════════ 1. Hero：通栏大标题广告 ══════════ -->
+    <section class="hero" id="top" aria-label="CloudHub 介绍">
+      <div class="wrap hero-inner">
+        <p class="eyebrow reveal">CLOUDHUB · 私人云盘</p>
+        <h1 class="hero-title reveal">一台不用管的<br><span class="grad">私人云盘。</span></h1>
+        <p class="hero-lead reveal">给小圈子用的私人云盘：没有公开注册，账号由管理员开通；跑在 Cloudflare Pages 免费套餐上，没有服务器要维护；管理员也读不到你的文件和密码。</p>
+        <div class="hero-actions reveal">
+          <a class="btn-big btn-primary" data-link="cloudhubDemo" href="https://cloudhub.hqyyk.loc.cc/" target="_blank" rel="noopener noreferrer">在线预览 ↗</a>
+          <a class="btn-big btn-ghost" data-link="cloudhubRepo" href="https://github.com/HQ-YYK/cloudhub" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a>
+        </div>
+        <p class="hero-note reveal">仅限已配置的 CloudHub 账号使用 · 打开浏览器就能继续</p>
+      </div>
+      <!-- 底部光晕带 -->
+      <div class="hero-glow" aria-hidden="true"></div>
+    </section>
+
+    <!-- ══════════ 2. 指标条 ══════════ -->
+    <section class="metrics" aria-label="关键数字">
+      <div class="wrap metrics-grid">
+        <div class="metric reveal">
+          <p class="metric-num">0</p>
+          <p class="metric-label">台服务器要维护</p>
+        </div>
+        <div class="metric reveal">
+          <p class="metric-num">$0</p>
+          <p class="metric-label">每月托管成本 · Pages 免费套餐</p>
+        </div>
+        <div class="metric reveal">
+          <p class="metric-num">100%</p>
+          <p class="metric-label">私人 · 无公开注册</p>
+        </div>
+        <div class="metric reveal">
+          <p class="metric-num">2</p>
+          <p class="metric-label">层存储 · D1 元数据 + Drive 文件（进行中）</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 3. 卖点网格 ══════════ -->
+    <section class="selling" aria-label="为什么选 CloudHub">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">WHY CLOUDHUB</p>
+          <h2 class="section-title">它好在哪</h2>
+        </div>
+
+        <div class="sell-grid">
+          <article class="sell-card reveal">
+            <span class="sell-num" aria-hidden="true">01</span>
+            <h3>私人，不公开</h3>
+            <p>没有公开注册。账号由管理员一个一个开通，进来的人都是认识的人。这不是公开网盘，是小圈子自己的地盘。</p>
+          </article>
+
+          <article class="sell-card reveal">
+            <span class="sell-num" aria-hidden="true">02</span>
+            <h3>管理员也看不到</h3>
+            <p>隐私是设计出来的，不是口头承诺。管理员管账号、配额和存储接线，但读不到其他用户的文件，也看不到别人的密码。</p>
+          </article>
+
+          <article class="sell-card reveal">
+            <span class="sell-num" aria-hidden="true">03</span>
+            <h3>零服务器，零运维</h3>
+            <p>跑在 Cloudflare Pages 免费套餐上，元数据存 D1。没有服务器要打补丁、要续费、要半夜爬起来修。</p>
+          </article>
+
+          <article class="sell-card reveal">
+            <span class="sell-num" aria-hidden="true">04</span>
+            <h3>为长期积累而建</h3>
+            <p>项目、实验、多年攒下来的东西，都放在一个一直在线的地方。打开浏览器，登录后继续管理你的项目、实验与长期积累。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 4. 架构条：横向流水线 ══════════ -->
+    <section class="arch" aria-label="它是怎么跑的">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">HOW IT RUNS</p>
+          <h2 class="section-title">它是怎么跑的</h2>
+        </div>
+
+        <div class="pipeline reveal">
+          <div class="pipe-node">
+            <span class="pipe-dot"></span>
+            <p class="pipe-name">浏览器</p>
+            <p class="pipe-sub">React 19 + Vite</p>
+          </div>
+          <div class="pipe-node">
+            <span class="pipe-dot"></span>
+            <p class="pipe-name">Pages</p>
+            <p class="pipe-sub">静态托管 · 免费套餐</p>
+          </div>
+          <div class="pipe-node">
+            <span class="pipe-dot"></span>
+            <p class="pipe-name">Functions</p>
+            <p class="pipe-sub">后端 API</p>
+          </div>
+          <div class="pipe-node">
+            <span class="pipe-dot"></span>
+            <p class="pipe-name">D1</p>
+            <p class="pipe-sub">元数据</p>
+          </div>
+          <div class="pipe-node pipe-wip">
+            <span class="pipe-dot"></span>
+            <p class="pipe-name">Google Drive <span class="wip-badge">进行中</span></p>
+            <p class="pipe-sub">文件内容层</p>
+          </div>
+        </div>
+
+        <ul class="stack-chips reveal" aria-label="技术栈">
+          <li>React 19</li>
+          <li>TypeScript</li>
+          <li>Vite</li>
+          <li>Cloudflare Pages</li>
+          <li>Pages Functions</li>
+          <li>D1</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ══════════ 5. 站内原声 ══════════ -->
+    <section class="voice" aria-label="来自 CloudHub 登录页">
+      <div class="wrap voice-inner reveal">
+        <p class="voice-mark" aria-hidden="true">“</p>
+        <blockquote>
+          <p class="voice-big">欢迎回到你的工作台。</p>
+          <p class="voice-small">登录后继续管理你的项目、实验与长期积累。<br>仅限已配置的 CloudHub 账号使用。</p>
+        </blockquote>
+        <p class="voice-src">—— CloudHub 登录页原文</p>
+      </div>
+    </section>
+
+    <!-- ══════════ 6. CTA 带 ══════════ -->
+    <section class="cta" aria-label="去看看">
+      <div class="wrap">
+        <div class="cta-panel reveal">
+          <h2>进去看看。</h2>
+          <p>源码公开，站点在线。点进去，看看一台不用管的私人云盘长什么样。</p>
+          <div class="cta-actions">
+            <a class="btn-big btn-primary" data-link="cloudhubDemo" href="https://cloudhub.hqyyk.loc.cc/" target="_blank" rel="noopener noreferrer">在线预览 ↗</a>
+            <a class="btn-big btn-ghost" data-link="cloudhubRepo" href="https://github.com/HQ-YYK/cloudhub" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚（与全站一致） -->
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>HQYYK © 2026</span>
+      <nav class="foot-links" aria-label="外链汇总">
+        <a data-link="github" href="https://github.com/HQ-YYK" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="/">返回主页</a>
+        <a href="/blog/">博客</a>
+        <a href="/tools/">工具</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

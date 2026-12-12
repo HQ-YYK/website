@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="HQYYK 作品：Landscape-AI-Studio 局部重绘工作流、cloudhub 私人云盘、Agent-Studio 多模型工作流编排、magpie-plugin-today 双端插件。">
+<meta name="theme-color" content="#070B18">
+<title>HQYYK · 作品</title>
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!--
+  ══════════════════════════════════════════════════════════════
+  ★ 配置区（改这里）—— 不用懂代码
+  ① 改配色：改 /assets/css/site.css 里的 :root，每行都有中文注释，
+     改颜色值即可（格式如 #38BDF8），全站一起变。
+  ② 改作品：打开 /admin/（作品管理），填表单点保存就行；
+     也可以直接改 /data/works.json，保存后刷新即生效。
+     项目编号（01、02）按排序自动生成，不用手动改。
+  ══════════════════════════════════════════════════════════════
+-->
+<link rel="stylesheet" href="/assets/css/site.css?v=20261125-3">
+<script src="/assets/js/site-chrome.js?v=20261213-1" defer></script>
+<style>
+  /* 本页独有样式。配色变量、滚动条、共享入场动画都在 /assets/css/site.css 里。 */
+
+  /* ---------- 布局 ---------- */
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px 72px; }
+  .hero { padding: 84px 0 56px; }
+  .eyebrow {
+    margin: 0 0 12px; font-size: 12px; letter-spacing: .28em;
+    color: var(--azure); font-weight: 600;
+    animation: fadeIn .7s var(--ease-out) .05s both;
+  }
+  h1 {
+    margin: 0 0 14px; font-size: 56px; line-height: 1.15; font-weight: 800;
+    animation: inkIn 1.6s var(--ease-out) both;
+  }
+  .lead { margin: 0; color: var(--muted); font-size: 16px; max-width: 560px; animation: fadeIn .7s var(--ease-out) .15s both; }
+
+  .works { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .card {
+    display: flex; flex-direction: column;
+    background: linear-gradient(180deg, var(--surface-2), var(--surface));
+    border: 1px solid var(--border);
+    border-radius: 20px; padding: 28px 26px 24px;
+    animation: rise 1.1s var(--ease-out) both; animation-delay: var(--d, 0s);
+    transition: border-color .35s var(--ease), box-shadow .35s var(--ease), transform .35s var(--ease);
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(56, 189, 248, .35);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, .45), 0 0 28px rgba(56, 189, 248, .1);
+  }
+  .card-index { font-size: 12px; letter-spacing: .22em; color: var(--accent); font-weight: 700; }
+  .card h2 { margin: 10px 0 8px; font-size: 22px; line-height: 1.3; }
+  .card-desc { margin: 0 0 16px; font-size: 14px; color: var(--muted); flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; padding: 0; list-style: none; }
+  .tags li {
+    font-size: 12px; color: var(--muted);
+    border: 1px solid var(--border); border-radius: 999px; padding: 2px 10px;
+    background: rgba(255, 255, 255, .03);
+  }
+  .card-links { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    position: relative; overflow: hidden;
+    display: inline-block; padding: 9px 20px; border-radius: 999px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff; text-decoration: none; font-size: 14px; font-weight: 600;
+    box-shadow: 0 0 20px rgba(56, 189, 248, .35);
+    transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 0 28px rgba(56, 189, 248, .5); }
+  .btn-primary::after {
+    content: ""; position: absolute; top: 0; left: -80%; width: 50%; height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .35), transparent);
+    transform: skewX(-20deg); animation: shimmer 1.6s var(--ease) infinite; animation-delay: 1.2s;
+  }
+  @keyframes shimmer { 0% { left: -80%; } 60%, 100% { left: 130%; } }
+  .link-ghost { color: var(--azure); text-decoration: none; font-size: 14px; }
+  .link-ghost:hover { text-decoration: underline; }
+
+  footer {
+    margin-top: 64px; padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    color: var(--muted); font-size: 13px;
+    animation: fadeIn .7s var(--ease-out) both;
+  }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--text); }
+  .foot-links { display: flex; gap: 16px; }
+
+  @media (max-width: 640px) {
+    h1 { font-size: 40px; }
+    .hero { padding: 56px 0 40px; }
+    .works { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="site-topbar" data-route="主页"></div>
+
+  <section class="hero">
+    <p class="eyebrow">HQYYK · WORKS</p>
+    <h1>作品</h1>
+    <p class="lead">局部重绘 · 私人云盘 · 多模型编排 · 插件协议。点进去看看。</p>
+  </section>
+
+  <!-- 项目卡片由 /data/works.json 生成（/admin/ 作品管理可改）：改数据就能改顺序、标题、简介、链接 -->
+  <section class="works" id="works" aria-label="作品"></section>
+
+  <footer>
+    <span>HQYYK © 2026</span>
+    <nav class="foot-links">
+      <a href="/blog/">博客</a>
+      <a href="/tools/">工具</a>
+      <a href="https://github.com/HQ-YYK" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </footer>
+</div>
+
+<script>
+/* ---------- 项目卡片渲染（数据在 /data/works.json 里，/admin/ 作品管理可改，这里不用改） ---------- */
+(function () {
+  'use strict';
+  var container = document.getElementById('works');
+  if (!container) return;
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function render(works) {
+    /* 只显示 visible 的，按 order 排序；编号按显示顺序自动生成：第一张 01，第二张 02…… */
+    var list = works.filter(function (w) { return w.visible !== false; })
+      .sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
+    if (!list.length) {
+      container.innerHTML = '<p class="card-desc">还没有作品，敬请期待。</p>';
+      return;
+    }
+    var html = '';
+    list.forEach(function (w, i) {
+      var num = ('0' + (i + 1)).slice(-2);
+      var tags = (w.tags || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+      var l = w.links || {};
+      var links = '';
+      if (l.demo) { links += '<a class="link-ghost" href="' + esc(l.demo) + '" target="_blank" rel="noopener noreferrer">在线预览 ↗</a>'; }
+      if (l.github) { links += '<a class="link-ghost" href="' + esc(l.github) + '" target="_blank" rel="noopener noreferrer">GitHub ↗</a>'; }
+      var delay = (0.1 + i * 0.1).toFixed(1);
+      var style = '--d:' + delay + 's' + (w.accent ? ';--accent:' + esc(w.accent) : '');
+      html += '<article class="card" style="' + style + '">'
+        + '<span class="card-index">' + num + ' / ' + esc(w.subtitle || '') + '</span>'
+        + '<h2>' + esc(w.title || '') + '</h2>'
+        + '<p class="card-desc">' + esc(w.description || '') + '</p>'
+        + '<ul class="tags">' + tags + '</ul>'
+        + '<div class="card-links">'
+        + '<a class="btn-primary" href="' + esc(l.detail || '#') + '">查看详情 →</a>'
+        + links
+        + '</div></article>';
+    });
+    container.innerHTML = html;
+  }
+  fetch('/data/works.json?v=' + Date.now(), { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) { throw new Error('HTTP ' + r.status); } return r.json(); })
+    .then(function (data) { render(data.works || []); })
+    .catch(function () {
+      container.innerHTML = '<p class="card-desc">作品列表加载失败，请刷新页面重试。</p>';
+    });
+})();
+
+</script>
+</body>
+</html>

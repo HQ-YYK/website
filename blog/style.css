@@ -1,0 +1,158 @@
+/* 博客样式：蓝紫宇宙风，与主页/工具页同调（按钮保持扁平蓝）。
+   配色只认 /assets/css/site.css 里的宇宙风变量（--bg/--azure/--indigo/--violet 等），
+   下面 :root 只是把博客沿用的旧变量名映射过去，不再另起一套色板。
+   注意：改了这个文件，记得把 index.php / post.php 里 style.css?v= 后面的日期往后改
+   （服务器给 CSS 发 90 天缓存，不带版本号浏览器拿不到新的）。 */
+:root {
+  --bg-canvas: var(--bg);             /* 深海军蓝 #070B18 */
+  --bg-surface: var(--surface);       /* 半透明深色面 */
+  --bg-elevated: var(--surface-2);
+  --border-subtle: var(--border);
+  --border-hover: rgba(255, 255, 255, .18);
+  --text-primary: var(--text);
+  --text-secondary: var(--muted);
+  --text-muted: #64748b;
+  --accent-signal: var(--azure);
+  --accent-optic: var(--azure);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+}
+a { color: var(--text-primary); text-decoration: none; }
+a:hover { color: var(--accent-signal); }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+.muted { color: var(--text-muted); }
+.eyebrow {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 32px 0 8px;
+}
+.eyebrow a { color: var(--text-muted); }
+h1 {
+  font-size: clamp(1.8rem, 4vw, 2.4rem); line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 24px;
+  background: linear-gradient(100deg, #fff 20%, var(--azure) 50%, var(--violet) 80%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* 文章列表 */
+.post-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border-subtle); }
+.post-item { border-bottom: 1px solid var(--border-subtle); }
+.post-link { display: block; padding: 20px 4px; }
+.post-link:hover { background: var(--bg-surface); }
+.post-link:hover .post-title { color: var(--accent-signal); }
+.post-date {
+  display: block;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+.post-title { display: block; font-size: 19px; font-weight: 600; line-height: 1.4; }
+.post-excerpt { display: block; color: var(--text-secondary); font-size: 14px; margin-top: 6px; }
+.pager { display: flex; justify-content: space-between; align-items: center; margin: 28px 0; font-size: 14px; }
+.notice { color: var(--text-secondary); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 16px; background: var(--bg-surface); }
+
+/* 文章正文 */
+.article-wrap { padding-bottom: 48px; }
+.article-meta { color: var(--text-muted); font-size: 13px; font-family: 'JetBrains Mono', ui-monospace, monospace; }
+.article-body { margin-top: 8px; }
+.article-body h2 { font-size: 1.35rem; margin: 32px 0 12px; padding-top: 24px; border-top: 1px solid var(--border-subtle); }
+.article-body h3 { font-size: 1.15rem; margin: 24px 0 10px; }
+.article-body p { margin: 0 0 14px; }
+.article-body a { color: var(--accent-optic); text-decoration: underline; text-underline-offset: 3px; }
+.article-body code {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.88em;
+  background: var(--bg-elevated);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.article-body pre {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 14px 16px;
+  overflow-x: auto;
+}
+.article-body pre code { background: none; padding: 0; }
+.article-body blockquote {
+  margin: 0 0 14px;
+  padding: 4px 0 4px 16px;
+  border-left: 3px solid var(--accent-signal);
+  color: var(--text-secondary);
+}
+.article-body img { max-width: 100%; border-radius: 8px; }
+.article-body table { border-collapse: collapse; width: 100%; margin: 0 0 14px; font-size: 14px; }
+.article-body th, .article-body td { border: 1px solid var(--border-subtle); padding: 8px 10px; text-align: left; }
+.article-body ul, .article-body ol { padding-left: 24px; margin: 0 0 14px; }
+.article-body li { margin-bottom: 6px; }
+
+/* 页脚 */
+.site-footer { border-top: 1px solid var(--border-subtle); padding: 24px 0 32px; margin-top: 48px; }
+.footer-inner { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-muted); }
+.footer-inner a { color: var(--text-muted); }
+
+/* 后台表单 */
+.form-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 24px; margin: 16px 0 32px; }
+.form-card label { display: block; font-size: 13px; color: var(--text-secondary); margin: 16px 0 6px; }
+.form-card label:first-child { margin-top: 0; }
+input[type="text"], input[type="password"], textarea, select {
+  width: 100%;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 15px;
+  padding: 10px 12px;
+  outline: none;
+}
+input:focus, textarea:focus, select:focus { border-color: var(--border-hover); }
+textarea { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; line-height: 1.6; resize: vertical; }
+.hint { font-size: 13px; color: var(--text-muted); margin: 6px 0 0; }
+.btn {
+  display: inline-block;
+  background: var(--accent-signal);
+  color: #071018;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 15px;
+  font-weight: 400;
+  cursor: pointer;
+  margin-top: 20px;
+}
+/* 下面三行覆盖 /assets/css/site.css 里渐变按钮的悬停/点击效果：博客按钮保持扁平蓝 */
+.btn:hover { color: #071018; opacity: 0.9; filter: none; transform: none; }
+.btn:active { transform: none; }
+.btn-secondary { background: var(--bg-elevated); color: var(--text-primary); border: 1px solid var(--border-subtle); margin-left: 8px; }
+.btn-danger { background: transparent; color: #f87171; border: 1px solid rgba(248, 113, 113, 0.4); }
+.error { color: #f87171; font-size: 14px; }
+.success { color: #4ade80; font-size: 14px; }
+
+/* 后台文章表 */
+.admin-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 16px 0 32px; }
+.admin-table th, .admin-table td { border-bottom: 1px solid var(--border-subtle); padding: 10px 8px; text-align: left; vertical-align: top; }
+.admin-table th { color: var(--text-muted); font-weight: 400; font-size: 13px; }
+.status-draft { color: var(--text-muted); }
+.status-published { color: var(--accent-signal); }
+.inline-form { display: inline; }
+.inline-form button { background: none; border: none; color: #f87171; cursor: pointer; font-size: 14px; padding: 0; }
+.toolbar { display: flex; justify-content: space-between; align-items: center; margin: 16px 0; }
+.toolbar .btn { margin-top: 0; }
+.preview-box { border: 1px dashed var(--border-hover); border-radius: 12px; padding: 20px; margin-top: 24px; }
+.radio-row { display: flex; gap: 20px; margin-top: 6px; font-size: 14px; }
+.radio-row label { display: inline; margin: 0; color: var(--text-primary); }
+
+@media (max-width: 640px) {
+  .post-title { font-size: 17px; }
+  .admin-table th:nth-child(3), .admin-table td:nth-child(3) { display: none; }
+}

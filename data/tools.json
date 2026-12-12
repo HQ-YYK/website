@@ -1,0 +1,420 @@
+{
+  "updated": "2026-11-25",
+  "sections": [
+    {
+      "id": "net",
+      "title": "组网",
+      "subtitle": "把设备连成一个私有局域网",
+      "orb": "",
+      "apps": [
+        {
+          "name": "Tailscale",
+          "id": "tailscale",
+          "image": "/tools/guides/img/tailscale-ipad.jpg",
+          "description": "基于 WireGuard 的组网工具，每台设备一个固定 100.x 地址，在哪都能直连。",
+          "guide": "/tools/guides/tailscale/",
+          "order": 1,
+          "visible": true,
+          "version": "1.104.7",
+          "desc": "基于 WireGuard 的组网工具，每台设备一个固定 100.x 地址，在哪都能直连。",
+          "date": "2026-11-12",
+          "platforms": "Win / Mac / Android / iOS",
+          "delay": ".05s",
+          "official": "https://tailscale.com/download",
+          "files": [
+            {
+              "platform": "Windows",
+              "file": "tailscale-setup-1.104.7-amd64.msi",
+              "size": 38775808,
+              "sizeLabel": "约 37 MB",
+              "hashLabel": "Windows MSI",
+              "hashNote": "✓ 已与官网哈希核对一致",
+              "hashOk": true,
+              "sha256": "676b5b32fdd1aeaee90d8e8f38e222635b216fbdfbf877bf01cb1d7cda330ec5"
+            },
+            {
+              "platform": "macOS 通用",
+              "file": "Tailscale-1.104.7-macos.pkg",
+              "size": 22369022,
+              "sizeLabel": "约 21 MB",
+              "hashLabel": "macOS PKG",
+              "hashNote": "✓ 已与官网哈希核对一致",
+              "hashOk": true,
+              "sha256": "0ecab60e098d31f9cbd334867474293dc08978154665da75c3f3fe1f8215d6e7"
+            },
+            {
+              "platform": "Android",
+              "file": "tailscale-android-universal-1.104.7.apk",
+              "size": 105727207,
+              "sizeLabel": "约 101 MB",
+              "hashLabel": "Android APK",
+              "hashNote": "字节数与发布页一致",
+              "hashOk": false,
+              "sha256": "5a620e118c36a203bdde43ddd93ef4122ce2d8ab2f7ad59ec30b6bbf391e01d9"
+            }
+          ],
+          "ios": {
+            "label": "iOS · App Store ↗",
+            "tag": "免费·需非国区 ID",
+            "url": "https://apps.apple.com/us/app/tailscale/id1470499037"
+          },
+          "links": [
+            {
+              "label": "官网 ↗",
+              "url": "https://tailscale.com/download"
+            },
+            {
+              "label": "GitHub 发布页 ↗",
+              "url": "https://github.com/tailscale/tailscale/releases/tag/v1.104.7"
+            }
+          ]
+        }
+      ],
+      "order": 1
+    },
+    {
+      "id": "remote",
+      "title": "远程桌面",
+      "subtitle": "开源远程控制，配合自建服务器用",
+      "orb": "violet",
+      "apps": [
+        {
+          "name": "RustDesk",
+          "id": "rustdesk",
+          "image": "/tools/guides/img/rustdesk-main.jpg",
+          "description": "开源远程桌面客户端，自建中继服务器，不走官方服务器也照常用。",
+          "guide": "/tools/guides/rustdesk/",
+          "order": 1,
+          "visible": true,
+          "version": "1.5.3",
+          "desc": "开源远程桌面客户端，自建中继服务器，不走官方服务器也照常用。",
+          "date": "2026-11-09",
+          "platforms": "Win / Mac / Android / iOS",
+          "delay": ".1s",
+          "official": "https://rustdesk.com/",
+          "files": [
+            {
+              "platform": "Windows",
+              "file": "rustdesk-1.5.3-x86_64.exe",
+              "size": 26233712,
+              "sizeLabel": "约 25 MB",
+              "hashLabel": "Windows EXE",
+              "hashNote": "字节数与发布页一致",
+              "hashOk": false,
+              "sha256": "523ba0efbf62a21739961b62c7daaffb44d3da86139c546b364fd4e1333ed249"
+            },
+            {
+              "platform": "macOS Apple Silicon",
+              "file": "rustdesk-1.5.3-aarch64.dmg",
+              "size": 31464911,
+              "sizeLabel": "约 30 MB",
+              "hashLabel": "macOS DMG · Apple Silicon",
+              "hashNote": "字节数与发布页一致",
+              "hashOk": false,
+              "sha256": "e6d30fa1633d772c48935907c208ca4e555a856fb2038af3aaa87a327c29360b"
+            },
+            {
+              "platform": "macOS Intel",
+              "file": "rustdesk-1.5.3-x86_64.dmg",
+              "size": 37715587,
+              "sizeLabel": "约 36 MB",
+              "hashLabel": "macOS DMG · Intel",
+              "hashNote": "字节数与发布页一致",
+              "hashOk": false,
+              "sha256": "74d06e6b2e273a128e8d36313e30d47db2063f453a4235ed4d9e5cdfdf9be538"
+            },
+            {
+              "platform": "Android",
+              "file": "rustdesk-1.5.3-aarch64-signed.apk",
+              "size": 29282490,
+              "sizeLabel": "约 28 MB",
+              "hashLabel": "Android APK",
+              "hashNote": "字节数与发布页一致",
+              "hashOk": false,
+              "sha256": "6b3aca1a7e68c3f80e5abe7ec3bea3e5ff445a03cf77131ff79a1ee4270288ff"
+            }
+          ],
+          "ios": {
+            "label": "iOS · App Store ↗",
+            "tag": "免费·仅可控他机",
+            "url": "https://apps.apple.com/us/app/rustdesk-remote-desktop/id1581225015"
+          },
+          "links": [
+            {
+              "label": "官网 ↗",
+              "url": "https://rustdesk.com/"
+            },
+            {
+              "label": "GitHub 发布页 ↗",
+              "url": "https://github.com/rustdesk/rustdesk/releases/tag/1.5.3"
+            }
+          ]
+        }
+      ],
+      "order": 2
+    },
+    {
+      "id": "clash",
+      "title": "代理客户端",
+      "subtitle": "Clash / mihomo 内核，导入订阅即用",
+      "orb": "indigo",
+      "apps": [
+        {
+          "name": "Clash Verge Rev",
+          "id": "clash-verge",
+          "image": "/tools/guides/img/verge-verge_proxy.png",
+          "description": "现在最常用的桌面 Clash 客户端，规则、分流、订阅管理都齐全。",
+          "guide": "/tools/guides/clash-verge/",
+          "order": 1,
+          "visible": true,
+          "version": "2.5.10",
+          "desc": "现在最常用的桌面 Clash 客户端，规则、分流、订阅管理都齐全。",
+          "date": "2026-11-03",
+          "platforms": "Win / Mac",
+          "delay": ".05s",
+          "official": null,
+          "files": [
+            {
+              "platform": "Windows",
+              "file": "Clash.Verge_2.5.10_x64-setup.exe",
+              "size": 60045702,
+              "sizeLabel": "约 57 MB",
+              "hashLabel": "Windows EXE",
+              "hashNote": "字节数与发布页一致",
+              "hashOk": false,
+              "sha256": "929da9303b643b80ce309ab29f618e37a5562f515d1fa55ebf5b86c822504450"
+            },
+            {
+              "platform": "macOS Apple Silicon",
+              "file": "Clash.Verge_2.5.10_aarch64.dmg",
+              "size": 80769307,
+              "sizeLabel": "约 77 MB",
+              "hashLabel": "macOS DMG · Apple Silicon",
+              "hashNote": "字节数与发布页一致",
+              "hashOk": false,
+              "sha256": "40d4a7da4543d75f573a5cfcc31543b0b4bf7e02caa122a9ca50654859585839"
+            },
+            {
+              "platform": "macOS Intel",
+              "file": "Clash.Verge_2.5.10_x64.dmg",
+              "size": 86532364,
+              "sizeLabel": "约 83 MB",
+              "hashLabel": "macOS DMG · Intel",
+              "hashNote": "字节数与发布页一致",
+              "hashOk": false,
+              "sha256": "b1d6938680f3e411b5961e56591faaa92c95e9676f54ebfdfa98b7eab374023e"
+            }
+          ],
+          "links": [
+            {
+              "label": "GitHub 发布页 ↗",
+              "url": "https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/v2.5.10"
+            }
+          ]
+        },
+        {
+          "name": "FlClash",
+          "id": "flclash",
+          "image": "/tools/guides/img/flclash-preview-dark.jpg",
+          "description": "跨平台全家桶，Win、Mac、Android 一个界面，轻量好上手。",
+          "guide": "/tools/guides/flclash/",
+          "order": 2,
+          "visible": true,
+          "version": "0.9.4",
+          "desc": "跨平台全家桶，Win、Mac、Android 一个界面，轻量好上手。",
+          "date": "2026-11-19",
+          "platforms": "Win / Mac / Android",
+          "delay": ".1s",
+          "official": null,
+          "files": [
+            {
+              "platform": "Windows",
+              "file": "FlClash-0.9.4-windows-amd64-setup.exe",
+              "size": 43132829,
+              "sizeLabel": "约 41 MB",
+              "hashLabel": "Windows EXE",
+              "hashNote": "✓ 已与官方 SHA256SUMS 核对一致",
+              "hashOk": true,
+              "sha256": "77f84fdf24ccb1499e6c0275b713c3a81031f157496e1c5305366184da1ac68a"
+            },
+            {
+              "platform": "macOS Apple Silicon",
+              "file": "FlClash-0.9.4-macos-arm64.dmg",
+              "size": 55625224,
+              "sizeLabel": "约 53 MB",
+              "hashLabel": "macOS DMG · Apple Silicon",
+              "hashNote": "✓ 已与官方 SHA256SUMS 核对一致",
+              "hashOk": true,
+              "sha256": "db0784e7e5a69fc93da85accf4d8d80812e7e014f2082609da395ba6124195c5"
+            },
+            {
+              "platform": "macOS Intel",
+              "file": "FlClash-0.9.4-macos-amd64.dmg",
+              "size": 59502497,
+              "sizeLabel": "约 57 MB",
+              "hashLabel": "macOS DMG · Intel",
+              "hashNote": "✓ 已与官方 SHA256SUMS 核对一致",
+              "hashOk": true,
+              "sha256": "481f742112572a6488a5ec40ddd071283dc59eb4d91da1e399be25acaf79e8eb"
+            },
+            {
+              "platform": "Android",
+              "file": "FlClash-0.9.4-android-arm64-v8a.apk",
+              "size": 60863675,
+              "sizeLabel": "约 58 MB",
+              "hashLabel": "Android APK",
+              "hashNote": "✓ 已与官方 SHA256SUMS 核对一致",
+              "hashOk": true,
+              "sha256": "86fb6f66b5f4d36a3423adeadca625b147da0e782400b6af69aafe58c603a947"
+            }
+          ],
+          "links": [
+            {
+              "label": "GitHub 发布页 ↗",
+              "url": "https://github.com/chen08209/FlClash/releases/tag/v0.9.4"
+            }
+          ]
+        },
+        {
+          "name": "ClashMetaForAndroid",
+          "id": "cmfa",
+          "image": "",
+          "description": "安卓上最正统的 Clash Meta 客户端，功能全，适合爱折腾的。",
+          "guide": "",
+          "order": 3,
+          "visible": true,
+          "version": "2.11.37",
+          "desc": "安卓上最正统的 Clash Meta 客户端，功能全，适合爱折腾的。",
+          "date": "2026-11-11",
+          "platforms": "Android",
+          "delay": ".15s",
+          "official": null,
+          "files": [
+            {
+              "platform": "Android",
+              "file": "cmfa-2.11.37-meta-arm64-v8a-release.apk",
+              "size": 47672833,
+              "sizeLabel": "约 45 MB",
+              "hashLabel": "Android APK",
+              "hashNote": "字节数与发布页一致",
+              "hashOk": false,
+              "sha256": "84be4f17a166a966828f1674a5e9a063211e855c6d066d660c72fc7489b053a4"
+            }
+          ],
+          "links": [
+            {
+              "label": "GitHub 发布页 ↗",
+              "url": "https://github.com/MetaCubeX/ClashMetaForAndroid/releases/tag/v2.11.37"
+            }
+          ]
+        }
+      ],
+      "order": 3
+    },
+    {
+      "id": "ios",
+      "title": "iOS 专区",
+      "subtitle": "iPhone / iPad 只能走 App Store，没有安装包",
+      "orb": "",
+      "apps": [
+        {
+          "name": "ClashMi",
+          "id": "clashmi",
+          "image": "/tools/guides/img/clashmi-2.png",
+          "description": "免费开源的 iOS Clash 客户端，mihomo 内核，导入订阅就能用，不用花钱。",
+          "guide": "/tools/guides/clashmi/",
+          "order": 1,
+          "visible": true,
+          "version": "免费 · 首选",
+          "desc": "免费开源的 iOS Clash 客户端，mihomo 内核，导入订阅就能用，不用花钱。",
+          "meta": [
+            {
+              "k": "要求",
+              "v": "iOS 15+"
+            },
+            {
+              "k": "开发者",
+              "v": "SUPERNOVA NEBULA LLC"
+            }
+          ],
+          "delay": ".05s",
+          "official": "https://clashmi.app/",
+          "store": {
+            "label": "App Store 下载 ↗",
+            "tag": "免费·需非国区 ID",
+            "url": "https://apps.apple.com/us/app/clash-mi/id6744321968"
+          },
+          "links": [
+            {
+              "label": "官网 ↗",
+              "url": "https://clashmi.app/"
+            },
+            {
+              "label": "GitHub ↗",
+              "url": "https://github.com/KaringX/clashmi"
+            }
+          ]
+        },
+        {
+          "name": "Shadowrocket",
+          "id": "shadowrocket",
+          "image": "",
+          "description": "iOS 上最老牌的代理客户端，协议支持最全，一次付费永久用。",
+          "guide": "",
+          "order": 2,
+          "visible": true,
+          "version": "$2.99 一次买断",
+          "desc": "iOS 上最老牌的代理客户端，协议支持最全，一次付费永久用。",
+          "meta": [
+            {
+              "k": "要求",
+              "v": "iOS 13+"
+            },
+            {
+              "k": "开发者",
+              "v": "Shadow Launch Technology Limited"
+            }
+          ],
+          "delay": ".1s",
+          "official": null,
+          "store": {
+            "label": "App Store 购买 ↗",
+            "tag": "$2.99·需非国区 ID",
+            "url": "https://apps.apple.com/us/app/shadowrocket/id932747118"
+          },
+          "links": []
+        },
+        {
+          "name": "Stash",
+          "id": "stash",
+          "image": "",
+          "description": "对 Clash 规则适配最好的 iOS 客户端，覆写、脚本、分流都很强。",
+          "guide": "",
+          "order": 3,
+          "visible": true,
+          "version": "$5.99 一次买断",
+          "desc": "对 Clash 规则适配最好的 iOS 客户端，覆写、脚本、分流都很强。",
+          "meta": [
+            {
+              "k": "要求",
+              "v": "iOS 16+"
+            },
+            {
+              "k": "开发者",
+              "v": "Stash Networks Limited"
+            }
+          ],
+          "delay": ".15s",
+          "official": null,
+          "store": {
+            "label": "App Store 购买 ↗",
+            "tag": "$5.99·需非国区 ID",
+            "url": "https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349"
+          },
+          "links": []
+        }
+      ],
+      "order": 4
+    }
+  ]
+}

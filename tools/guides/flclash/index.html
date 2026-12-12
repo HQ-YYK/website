@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlClash：导入订阅、三分钟上手 · 常用软件</title>
+<link rel="stylesheet" href="/assets/css/site.css?v=20261125-3">
+<script src="/assets/js/site-chrome.js?v=20261213-1" defer></script>
+<link rel="stylesheet" href="../guide.css?v=20261125-3">
+</head>
+<body>
+<main class="wrap">
+  <div id="site-topbar" data-route="教程"></div>
+  <p class="back"><a href="/tools/">← 返回常用软件</a></p>
+  <p class="eyebrow">图文教程 · 代理客户端</p>
+  <h1>FlClash：导入订阅、三分钟上手</h1>
+  <ul class="meta">
+    <li>约 <b>4 分钟</b></li>
+    <li>平台 <b>Windows / macOS / Android</b></li>
+    <li>难度 <b>入门</b></li>
+  </ul>
+  <p class="lede">FlClash 是轻量的跨平台 Clash 客户端，手机和电脑同一套界面。整个过程就四步：装好、导入订阅、选节点、打开开关。</p>
+
+  <section class="step" style="--d:.05s">
+    <div class="step-head"><span class="step-num">1</span><h2>下载安装</h2></div>
+    <p>从本站<a href="/tools/">常用软件</a>页面下载 FlClash：Windows 下 setup 安装包，macOS 按芯片选 arm64（M 系列）或 amd64（Intel）的 dmg，Android 用 arm64-v8a 的 APK。装好打开，主界面长这样：</p>
+    <figure>
+      <img src="../img/flclash-preview-dark.jpg" alt="FlClash 主界面预览（深色）">
+      <figcaption>FlClash 主界面：左侧是导航，中间是代理列表</figcaption>
+    </figure>
+    <div class="tip"><b>提示：</b>Android 首次打开会问 VPN 权限，点「允许」——不授权它没法接管流量。</div>
+  </section>
+
+  <section class="step" style="--d:.1s">
+    <div class="step-head"><span class="step-num">2</span><h2>导入订阅</h2></div>
+    <p>点左侧「配置」，再点右上角的添加按钮，选「从链接导入」，把你的订阅链接粘贴进去，保存。FlClash 会自动拉取节点列表，拉完在配置列表里点一下启用它。</p>
+    <div class="warn"><b>注意：</b>订阅链接是你的私人凭证，不要发给别人，也不要截图发到公开地方。</div>
+  </section>
+
+  <section class="step" style="--d:.15s">
+    <div class="step-head"><span class="step-num">3</span><h2>选择节点</h2></div>
+    <p>点左侧「代理」，能看到订阅里的全部节点和延迟。点一个节点选中它；想偷懒就选带「自动选择」字样的策略组，让它自己挑延迟最低的。</p>
+    <p>节点旁边有延迟数字，绿色一般在 300ms 以内能正常用；全灰或超时说明节点挂了，换一个试试。</p>
+  </section>
+
+  <section class="step" style="--d:.2s">
+    <div class="step-head"><span class="step-num">4</span><h2>开启并验证</h2></div>
+    <p>回到首页，把顶部开关打开（桌面端同时打开「系统代理」）。打开浏览器搜一下「ip」，显示的地址变成节点所在地区就成功了。</p>
+    <div class="tip"><b>想让所有软件都走代理？</b>桌面端在设置里开 TUN 模式；手机上装好即是全局，接管全部应用流量。</div>
+  </section>
+
+  <section class="faq">
+    <h2>常见问题</h2>
+    <details>
+      <summary>订阅导入失败，提示拉取错误</summary>
+      <p>先检查订阅链接是不是复制全了（开头 https://，结尾没有多余空格）。链接没问题就换个网络环境再试——有时候是订阅服务器本身挂了。</p>
+    </details>
+    <details>
+      <summary>节点全超时，一个都连不上</summary>
+      <p>先在「代理」页点刷新测延迟；还是全灰就更新一下订阅（配置页点刷新按钮）。再不行换个订阅源，免费订阅的节点死得很快。</p>
+    </details>
+    <details>
+      <summary>FlClash 和 Clash Verge Rev 选哪个</summary>
+      <p>两个都是 Clash 内核，功能差不多。FlClash 界面更轻、手机和电脑同一套操作；Verge 是桌面端老牌，规则和插件更丰富。手机用户直接用 FlClash。</p>
+    </details>
+    <details>
+      <summary>Android 提示 VPN 被系统杀掉</summary>
+      <p>去系统设置把 FlClash 的电池优化关掉（允许后台运行），再把它的 VPN 设为「始终开启」。</p>
+    </details>
+  </section>
+
+  <div id="tool-downloads" data-tool-id="flclash"></div>
+  <script src="/tools/tool-downloads.js?v=20261125"></script>
+
+  <footer>
+    <p>截图来源：FlClash GitHub 仓库（snapshots/preview-dark.png）。安装包在<a href="/tools/">常用软件</a>页面下载。</p>
+    <p><a href="/tools/">← 返回常用软件</a>　·　教程更新于 2026-11-23</p>
+  </footer>
+</main>
+</body>
+</html>

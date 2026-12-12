@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261125-3">
+<script src="/assets/js/site-chrome.js?v=20261213-1" defer></script>
+<link rel="stylesheet" href="/assets/css/tools.css?v=20261125-3">
+<title>常用软件 · 工具星系 · HQYYK</title>
+</head>
+<body>
+<main class="wrap">
+  <div id="site-topbar" data-route="工具"></div>
+
+  <header>
+    <p class="eyebrow">TOOLS · 工具星系</p>
+    <h1>常用软件</h1>
+    <p class="lede">原版安装包直链，不用翻墙就能下载。只放真正需要翻墙才下得到的，只留最新版，更新时旧版会删掉。</p>
+    <nav class="starnav" id="starnav"></nav>
+  </header>
+
+  <p class="note"><b>Mac 说明：</b>Tailscale 的 macOS 版是通用安装包（Intel 与 Apple Silicon 通用）；RustDesk、Clash Verge Rev、FlClash 分 Intel 与 Apple Silicon 两个包，下错了装不上，对照芯片选。<b>iOS 说明：</b>Clash 类 App 与 Tailscale 均不在国区 App Store，需用非国区 Apple ID（美区/港区等）下载；只在 App Store 内切换账号，不要动 iCloud。</p>
+
+  <!-- 分区与卡片由 /data/tools.json 生成（/admin/ 工具管理可改）：改数据就能改分区、顺序、版本、链接、SHA256；这里不用改 -->
+  <div id="sections"></div>
+
+  <footer>
+    <p>文件均为官网原版，未做任何修改。下载后可在 PowerShell 里核对哈希：<code>Get-FileHash 文件名 -Algorithm SHA256</code>，与卡片里 SHA256 一致即可放心安装。</p>
+    <p><a href="/">← 返回主页</a>　·　页面更新于 2026-11-25</p>
+  </footer>
+</main>
+
+<script>
+/* ---------- 软件卡片渲染（数据在 /data/tools.json 里，/admin/ 工具管理可改；这里不用改） ---------- */
+(function () {
+  'use strict';
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  /* 平台名缩短：按钮上只留 Windows / macOS / macOS · Apple Silicon / macOS · Intel / Android */
+  function shortPlatform(p) {
+    if (p === 'macOS 通用') { return 'macOS'; }
+    if (p.indexOf('macOS ') === 0) { return 'macOS · ' + p.slice(6); }
+    return p;
+  }
+  /* 详情页：有教程的进教程页，没教程的进 /tools/detail.php */
+  function detailUrl(app) {
+    if (app.guide) { return app.guide; }
+    return '/tools/detail.php?id=' + encodeURIComponent(app.id || '');
+  }
+  function quickButtons(app) {
+    var out = '';
+    (app.files || []).forEach(function (f) {
+      out += '<a class="btn" href="files/' + esc(f.file) + '" download>' + esc(shortPlatform(f.platform)) + ' <small>' + esc(f.sizeLabel) + '</small></a>';
+    });
+    if (app.ios) {
+      out += '<a class="btn ghost" href="' + esc(app.ios.url) + '" target="_blank" rel="noopener">' + esc(app.ios.label) + '<span class="tag">' + esc(app.ios.tag) + '</span></a>';
+    }
+    if (app.store) {
+      out += '<a class="btn ghost" href="' + esc(app.store.url) + '" target="_blank" rel="noopener">' + esc(app.store.label) + '<span class="tag">' + esc(app.store.tag) + '</span></a>';
+    }
+    return out;
+  }
+  function renderApp(app) {
+    var ver = (app.files && app.files.length) ? 'v' + app.version : app.version;
+    var meta = '';
+    if (app.date) { meta += '发布 <b>' + esc(app.date) + '</b> · '; }
+    if (app.platforms) { meta += '平台 <b>' + esc(app.platforms) + '</b>'; }
+    (app.meta || []).forEach(function (m) {
+      meta += (meta ? ' · ' : '') + esc(m.k) + ' <b>' + esc(m.v) + '</b>';
+    });
+    var thumb = '';
+    if (app.image) {
+      thumb = '<img src="' + esc(app.image) + '" alt="' + esc(app.name) + ' 界面截图" loading="lazy">';
+    } else {
+      thumb = '<div class="tool-placeholder" aria-hidden="true">' + esc(String(app.name).charAt(0)) + '</div>';
+    }
+    var links = '';
+    if (app.links && app.links.length) {
+      links = app.links.map(function (l) {
+        return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + '</a>';
+      }).join('');
+    }
+    links += '<a href="' + esc(detailUrl(app)) + '">查看详情 →</a>';
+    var hash = '';
+    if (app.files && app.files.length) {
+      var rows = app.files.map(function (f) {
+        var note = f.hashOk
+          ? ' <span class="ok">' + esc(f.hashNote) + '</span>'
+          : '（' + esc(f.hashNote) + '）';
+        return esc(f.hashLabel) + note + '<code>' + esc(f.sha256) + '</code>';
+      }).join('');
+      hash = '<details class="hash"><summary>SHA256 校验</summary><div class="hash-body">' + rows + '</div></details>';
+    }
+    return '<article class="tool-card" data-detail="' + esc(detailUrl(app)) + '" style="--d:' + esc(app.delay || '.05s') + '">'
+      + '<div class="tool-thumb">' + thumb + '</div>'
+      + '<div class="tool-body">'
+      + '<div class="tool-head"><h3>' + esc(app.name) + '</h3><span class="ver">' + esc(ver) + '</span></div>'
+      + '<p class="tool-desc">' + esc(app.description || app.desc || '') + '</p>'
+      + (meta ? '<p class="tool-meta">' + meta + '</p>' : '')
+      + '<div class="tool-quick">' + quickButtons(app) + '</div>'
+      + '<div class="tool-links">' + links + '</div>'
+      + hash + '</div></article>';
+  }
+  function byOrder(a, b) { return ((a.order || 0) - (b.order || 0)); }
+  fetch('/data/tools.json?v=' + Date.now(), { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) { throw new Error('HTTP ' + r.status); } return r.json(); })
+    .then(function (data) {
+      var sections = (data.sections || []).slice().sort(byOrder);
+      var nav = document.getElementById('starnav');
+      var box = document.getElementById('sections');
+      var navHtml = '';
+      var boxHtml = '';
+      sections.forEach(function (sec) {
+        var apps = (sec.apps || []).filter(function (a) { return a.visible !== false; }).sort(byOrder);
+        if (!apps.length) { return; }
+        navHtml += '<a href="#' + esc(sec.id) + '">' + esc(sec.title) + '</a>';
+        var head = '<div class="sec-head' + (sec.orb ? ' ' + esc(sec.orb) : '') + '"><span class="orb"></span><h2>' + esc(sec.title) + '</h2><span>' + esc(sec.subtitle) + '</span></div>';
+        boxHtml += '<section id="' + esc(sec.id) + '">' + head + '<div class="tool-grid">'
+          + apps.map(renderApp).join('') + '</div></section>';
+      });
+      nav.innerHTML = navHtml;
+      box.innerHTML = boxHtml;
+    })
+    .catch(function () {
+      document.getElementById('sections').innerHTML = '<p class="note">软件列表加载失败，请刷新页面重试。</p>';
+    });
+  /* 整张卡片可点进详情；点下载按钮、链接、折叠行时不跳转 */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t.closest && t.closest('a, button, summary, details')) { return; }
+    var card = t.closest ? t.closest('.tool-card') : null;
+    if (card && card.getAttribute('data-detail')) {
+      window.location.href = card.getAttribute('data-detail');
+    }
+  });
+})();
+</script>
+
+
+</body>
+</html>

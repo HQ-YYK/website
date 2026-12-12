@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tailscale 入门：装好、登录、把设备连进一张网 · 常用软件</title>
+<link rel="stylesheet" href="/assets/css/site.css?v=20261125-3">
+<script src="/assets/js/site-chrome.js?v=20261213-1" defer></script>
+<link rel="stylesheet" href="../guide.css?v=20261125-3">
+</head>
+<body>
+<main class="wrap">
+  <div id="site-topbar" data-route="教程"></div>
+  <p class="back"><a href="/tools/">← 返回常用软件</a></p>
+  <p class="eyebrow">图文教程 · 组网</p>
+  <h1>Tailscale 入门：装好、登录、把设备连进一张网</h1>
+  <ul class="meta">
+    <li>约 <b>5 分钟</b></li>
+    <li>平台 <b>Windows / macOS / Android / iOS / Linux</b></li>
+    <li>难度 <b>入门</b></li>
+  </ul>
+  <p class="lede">Tailscale 把手机、电脑、服务器连成一个虚拟局域网：装上、同账号登录、互 ping 就通。不用公网 IP，不用配端口。</p>
+
+  <section class="step" style="--d:.05s">
+    <div class="step-head"><span class="step-num">1</span><h2>每台设备都装上</h2></div>
+    <p>从本站<a href="/tools/">常用软件</a>页面下载：Windows 用 MSI 安装包，macOS 用通用 pkg（Intel 和 M 芯片通用），Android 用 APK，iOS 去 App Store 搜 Tailscale（免费，非国区账号）。Linux 用命令行装：</p>
+    <pre><code>curl -fsSL https://tailscale.com/install.sh | sh</code></pre>
+    <p>每台要连进来的设备都要装：你的电脑、手机、服务器，一台都不能少。</p>
+  </section>
+
+  <section class="step" style="--d:.1s">
+    <div class="step-head"><span class="step-num">2</span><h2>用同一个账号登录</h2></div>
+    <p>打开 Tailscale，点登录，选 Google、GitHub、Microsoft 任意一种。关键点：<strong>所有设备必须用同一个账号登录</strong>，它们才属于同一个网络（tailnet）。</p>
+    <p>手机上首次打开会弹 VPN 配置授权，点「允许」；电脑上登录时会跳浏览器确认，点「连接」就行。</p>
+    <div class="tip"><b>提示：</b>登录完保持 Tailscale 在后台运行，关掉进程就等于从网络里下线了。</div>
+  </section>
+
+  <section class="step" style="--d:.15s">
+    <div class="step-head"><span class="step-num">3</span><h2>看设备列表</h2></div>
+    <p>登录成功后，每台设备会分到一个 <strong>100.x.x.x</strong> 的固定地址。打开 Tailscale 就能看到所有在线设备：</p>
+    <figure>
+      <img src="../img/tailscale-ipad.jpg" alt="Tailscale 设备列表：每台设备都有一个 100.x 地址">
+      <figcaption>设备列表：开关开着就是已连接，每台设备一个 100.x 地址</figcaption>
+    </figure>
+    <p>设备名旁边有个绿点就是在线，灰点是离线。点设备名能看它的地址和在线状态。</p>
+  </section>
+
+  <section class="step" style="--d:.2s">
+    <div class="step-head"><span class="step-num">4</span><h2>互连测试</h2></div>
+    <p>在电脑上打开命令行，ping 另一台设备的 100.x 地址：</p>
+    <pre><code>ping 100.76.53.38</code></pre>
+    <p>能 ping 通，说明两台设备已经在同一个局域网里了。接下来可以直接用 100.x 地址访问对方的服务：比如服务器上跑了个网站，浏览器打开 <code>http://100.x.x.x:端口</code> 就能访问；远程桌面、SSH、文件共享也都一样。</p>
+    <div class="tip"><b>想让某台设备当出口？</b>在设备列表里点「Exit Node」，选一台设备当出口节点，这台设备之后的上网流量都会从那台设备出去。</div>
+  </section>
+
+  <section class="faq">
+    <h2>常见问题</h2>
+    <details>
+      <summary>设备列表里看不到另一台设备</summary>
+      <p>九成是两台设备登录的不是同一个账号。逐台检查登录账号，退出重登一次。</p>
+    </details>
+    <details>
+      <summary>能看到设备但 ping 不通</summary>
+      <p>先确认两台设备都在线（绿点）。再检查对方的防火墙有没有放行：Windows 防火墙有时会挡 Tailscale 的入站连接，临时关掉测试一下。</p>
+    </details>
+    <details>
+      <summary>免费版有什么限制</summary>
+      <p>个人免费版：3 个用户、100 台设备，日常用绰绰有余。设备登录密钥默认 180 天过期，过期后重新登录一次就行（管理后台可以关掉过期）。</p>
+    </details>
+    <details>
+      <summary>Tailscale 和 VPN 有什么区别</summary>
+      <p>普通 VPN 是把你的流量发到某个出口；Tailscale 是把你的设备连成一个私有局域网，设备之间直接互通，不需要经过中心服务器中转流量。</p>
+    </details>
+  </section>
+
+  <div id="tool-downloads" data-tool-id="tailscale"></div>
+  <script src="/tools/tool-downloads.js?v=20261125"></script>
+
+  <footer>
+    <p>截图来源：Tailscale App Store 页面（iPad 截图，演示数据）。安装包在<a href="/tools/">常用软件</a>页面下载。</p>
+    <p><a href="/tools/">← 返回常用软件</a>　·　教程更新于 2026-11-23</p>
+  </footer>
+</main>
+</body>
+</html>
