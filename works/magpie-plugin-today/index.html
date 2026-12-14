@@ -3,164 +3,231 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="magpie-plugin-today：Today AI 国内站（todayai.cn）+ 国际站（today.ai）双端插件。浏览器一键隔离登录、真 WebSocket 流式推送、原生 tool_calls 工具调用、纯 Node ESM 零依赖。">
-  <meta name="theme-color" content="#090B0F">
+  <meta name="description" content="magpie-plugin-today：一包双端，把 Today AI 国内站与国际站原生接入任何 Agent。0 依赖纯 Node ESM、浏览器一键隔离登录、真 WebSocket 流式与原生 tool_calls。">
+  <meta name="theme-color" content="#07090E">
   <title>magpie-plugin-today · Today AI 双端插件 — HQYYK 作品</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/assets/css/site.css?v=20261125-3">
+  <link rel="stylesheet" href="/assets/css/showcase-fx.css?v=20261214-1">
   <script src="/assets/js/site-chrome.js?v=20261213-1" defer></script>
-  <link rel="stylesheet" href="styles.css?v=20261213-1">
+  <script src="/assets/js/showcase-fx.js?v=20261214-1" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261214-1">
 </head>
 <body>
 
-  <div class="container"><div id="site-topbar" data-route="作品详情" data-bg="off"></div></div>
+  <!-- 双端极光 + 细网格 -->
+  <div class="fx-aurora" aria-hidden="true">
+    <div class="fx-orb fx-orb-1"></div>
+    <div class="fx-orb fx-orb-2"></div>
+    <div class="fx-orb fx-orb-3"></div>
+  </div>
+  <div class="fx-grid-bg" aria-hidden="true"></div>
 
-  <main>
-    <!-- 区块 1：首屏 -->
-    <section class="hero" id="top" aria-label="magpie-plugin-today 简介">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="badge-row">
-            <span class="pill-badge"><span class="live-dot"></span>PROJECT 04 · MAGPIE-PLUGIN-TODAY</span>
-            <span class="pill-meta">v0.4.1 · 0 运行时依赖</span>
-          </div>
+  <div class="container page-z"><div id="site-topbar" data-route="作品详情" data-bg="off"></div></div>
 
-          <h1 class="hero-title">Today AI 国内站 + 国际站<br><span class="grad-text">一包双端，原生工具调用</span></h1>
-
-          <p class="hero-lead">
-            把你的 Today AI 国内站（<code>todayai.cn</code>）与国际站（<code>today.ai</code>）套餐接入任意 Agent。浏览器一键隔离登录、真 WebSocket 流式推送、实时模型目录、<code>reasoning_content</code> 思考透传与双站点原生 <code>tool_calls</code> —— 纯 Node ESM。
-          </p>
-
-          <div class="hero-actions">
-            <a class="btn-solid" href="#simulator">体验协议演练台 ↓</a>
-            <a class="btn-outline" href="https://github.com/HQ-YYK/magpie-plugin-today" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a>
-            <a class="btn-outline" href="https://www.npmjs.com/package/magpie-plugin-today" target="_blank" rel="noopener noreferrer">npm ↗</a>
-          </div>
-
-          <div class="cmd-pill" role="group" aria-label="安装命令">
-            <span class="cmd-prompt">$</span>
-            <code>magpie plugin add magpie-plugin-today</code>
-            <button class="cmd-copy" type="button" data-copy="magpie plugin add magpie-plugin-today">复制</button>
-          </div>
-
-          <dl class="hero-stats">
-            <div><dt>运行时依赖</dt><dd>0 deps</dd></div>
-            <div><dt>双端隔离</dt><dd>today / global</dd></div>
-            <div><dt>测试覆盖</dt><dd>43 项离线 E2E</dd></div>
-            <div><dt>宿主兼容</dt><dd>magpie · OpenCode</dd></div>
-          </dl>
+  <main class="page-z">
+    <!-- 1. 居中广告首屏 -->
+    <section class="hero" id="top" aria-label="magpie-plugin-today 发布首屏">
+      <div class="container hero-center">
+        <div class="badge-row fx-reveal">
+          <span class="pill-badge"><span class="live-dot"></span>PROJECT 03 · MAGPIE-PLUGIN-TODAY</span>
+          <span class="pill-meta">v0.4.1 · 0 运行时依赖 · Node ESM</span>
         </div>
 
-        <!-- 右侧：双端供应商实时切换卡 -->
-        <div class="hero-console" aria-label="双端供应商配置预览">
-          <div class="console-head">
-            <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-            <div class="site-switch" role="tablist" aria-label="切换国内站或国际站">
-              <button class="site-tab is-active" type="button" role="tab" data-site="cn" aria-selected="true">today · 国内站</button>
-              <button class="site-tab" type="button" role="tab" data-site="global" aria-selected="false">today-global · 国际站</button>
-            </div>
-          </div>
+        <h1 class="hero-title fx-reveal" style="--d:.08s">
+          一包双端。<br>
+          把 Today AI <span class="grad-text fx-grad-flow">国内与国际站</span>，<br>
+          原生接入任何 Agent。
+        </h1>
 
-          <div class="console-body">
-            <div class="provider-banner" id="siteBanner">
-              <div>
-                <span class="mono-kicker" id="siteBadge">PROVIDER · TODAY</span>
-                <h2 class="provider-name" id="siteName">Today AI 国内站</h2>
+        <p class="hero-lead fx-reveal" style="--d:.16s">
+          Claude Code、Codex、OpenCode、Cursor 全都能用。浏览器一键隔离登录用完即焚、真 WebSocket 实时流式、<code>reasoning_content</code> 思考透传与双站点原生 <code>tool_calls</code> —— 纯 Node ESM，零运行时依赖。
+        </p>
+
+        <div class="hero-actions fx-reveal" style="--d:.22s">
+          <a class="btn-solid fx-shimmer" href="#simulator">体验原生工具调用演练台 ↓</a>
+          <a class="btn-outline" href="https://github.com/HQ-YYK/magpie-plugin-today" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a>
+          <a class="btn-outline" href="https://www.npmjs.com/package/magpie-plugin-today" target="_blank" rel="noopener noreferrer">npm 包 ↗</a>
+        </div>
+
+        <div class="cmd-pill fx-reveal" style="--d:.28s" role="group" aria-label="安装命令">
+          <span class="cmd-prompt">$</span>
+          <code>magpie plugin add magpie-plugin-today</code>
+          <button class="cmd-copy" type="button" data-copy="magpie plugin add magpie-plugin-today">复制</button>
+        </div>
+
+        <!-- 3D 视差双端控制台 -->
+        <div class="hero-stage-wrap fx-tilt-wrap fx-reveal" style="--d:.34s">
+          <div class="float-chip fc-left fx-float">⚡ WS 原生 tool_calls 挂起续跑</div>
+          <div class="float-chip fc-right fx-float-delay">🛡️ 临时浏览器用完即焚 · 零偷读</div>
+
+          <div class="fx-beam fx-tilt" data-tilt="5">
+            <div class="fx-beam-inner hero-console">
+              <div class="console-head">
+                <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <div class="site-switch" role="tablist" aria-label="切换国内站或国际站">
+                  <button class="site-tab is-active" type="button" role="tab" data-site="cn" aria-selected="true">today · 国内站</button>
+                  <button class="site-tab" type="button" role="tab" data-site="global" aria-selected="false">today-global · 国际站</button>
+                </div>
               </div>
-              <span class="status-chip"><span class="live-dot"></span>ISOLATED</span>
-            </div>
 
-            <dl class="kv-grid">
-              <div><dt>SITE DOMAIN</dt><dd id="kvSite">todayai.cn</dd></div>
-              <div><dt>API / AUTH</dt><dd id="kvApi">api.todayai.cn · auth.todayai.cn</dd></div>
-              <div><dt>SIGN-IN</dt><dd id="kvAuth">浏览器一键登录 / 手机短信 OTP / Cookie</dd></div>
-              <div><dt>MODEL PREFIX</dt><dd id="kvModel">today/&lt;live-model&gt;</dd></div>
-              <div><dt>TRANSPORT</dt><dd>Canonical WS (event.push) + HTTP 兜底</dd></div>
-              <div><dt>CAPABILITIES</dt><dd>tool_calls · reasoning · image (base64)</dd></div>
-            </dl>
+              <div class="console-body">
+                <div class="provider-banner" id="siteBanner">
+                  <div>
+                    <span class="mono-kicker" id="siteBadge">PROVIDER · TODAY</span>
+                    <h2 class="provider-name" id="siteName">Today AI 国内站</h2>
+                  </div>
+                  <span class="status-chip"><span class="live-dot"></span>ISOLATED</span>
+                </div>
 
-            <div class="console-cmd">
-              <span class="cmd-prompt">$</span>
-              <code id="siteLoginCmd">magpie plugin login today</code>
-              <button class="cmd-copy" id="siteCmdCopy" type="button">复制</button>
+                <dl class="kv-grid">
+                  <div><dt>SITE DOMAIN</dt><dd id="kvSite">todayai.cn</dd></div>
+                  <div><dt>API / AUTH</dt><dd id="kvApi">api.todayai.cn · auth.todayai.cn</dd></div>
+                  <div><dt>SIGN-IN</dt><dd id="kvAuth">浏览器一键登录 / 手机短信 OTP / Cookie</dd></div>
+                  <div><dt>MODEL PREFIX</dt><dd id="kvModel">today/&lt;live-model&gt;</dd></div>
+                  <div><dt>TRANSPORT</dt><dd>Canonical WS (event.push) + HTTP 兜底</dd></div>
+                  <div><dt>CAPABILITIES</dt><dd>tool_calls · reasoning · image (base64)</dd></div>
+                </dl>
+
+                <div class="console-cmd">
+                  <span class="cmd-prompt">$</span>
+                  <code id="siteLoginCmd">magpie plugin login today</code>
+                  <button class="cmd-copy" id="siteCmdCopy" type="button">复制</button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 区块 2：协议与隔离登录演练台 -->
-    <section class="section" id="simulator" aria-label="协议与安全演练台">
+    <!-- 2. 巨型数字冲击条 -->
+    <section class="metrics-band" aria-label="核心指标">
+      <div class="container metrics-grid">
+        <div class="metric-item fx-reveal">
+          <p class="metric-num"><span class="fx-count" data-to="0">0</span><span class="m-unit">依赖</span></p>
+          <p class="metric-label">纯 Node ESM 实现<br>无原生二进制，跨平台秒装</p>
+        </div>
+        <div class="metric-item fx-reveal" style="--d:.08s">
+          <p class="metric-num"><span class="fx-count" data-to="2">2</span><span class="m-unit">双端</span></p>
+          <p class="metric-label">国内站 + 国际站彻底隔离<br>独立域名、会话、模型目录与设备</p>
+        </div>
+        <div class="metric-item fx-reveal" style="--d:.16s">
+          <p class="metric-num"><span class="fx-count" data-to="43">43</span><span class="m-unit">项</span></p>
+          <p class="metric-label">离线单元与双端 E2E 测试<br>涵盖流式、工具调用与异常兜底</p>
+        </div>
+        <div class="metric-item fx-reveal" style="--d:.24s">
+          <p class="metric-num"><span class="fx-count" data-to="100" data-suffix="%">100%</span></p>
+          <p class="metric-label">防 SSRF 与零偷读承诺<br>不碰钥匙串与日常浏览器配置</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 三大差异化聚光灯卡 -->
+    <section class="section" aria-label="我们的核心优势">
       <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">PROTOCOL SIMULATOR</p>
-          <h2 class="section-title">原生工具调用与隔离登录演练台</h2>
-          <p class="section-desc">直观查看 OpenAI <code>tools[]</code> 如何通过 connector 设备在 WebSocket 上挂起并续跑，以及浏览器一键登录如何做到零残留。</p>
+        <div class="section-head center-head fx-reveal">
+          <p class="eyebrow">WHY THIS PLUGIN</p>
+          <h2 class="section-title">别人只能“勉强聊天”，我们打通到“原生 Agent 协议层”</h2>
+          <p class="section-desc">从工具调用挂起续跑，到零残留隔离登录，再到并发持锁防串模——每一处都按生产级插件标准打磨。</p>
         </div>
 
-        <article class="sim-card">
-          <div class="sim-toolbar">
-            <div class="sim-tabs" role="tablist" aria-label="演练模式">
-              <button class="sim-tab is-active" type="button" role="tab" data-mode="ws" aria-selected="true">WS 原生工具调用链路</button>
-              <button class="sim-tab" type="button" role="tab" data-mode="cdp" aria-selected="false">浏览器一键隔离登录 (CDP)</button>
-            </div>
-            <div class="sim-actions" id="wsActions">
-              <button class="btn-sim btn-primary-sim" id="btnRunWs" type="button">模拟 tool_calls 闭环</button>
-              <button class="btn-sim btn-ghost-sim" id="btnRunFallback" type="button">模拟 WS 断线降级</button>
-              <button class="btn-sim btn-ghost-sim" id="btnResetSim" type="button">重置</button>
-            </div>
-            <div class="sim-actions" id="cdpActions" hidden>
-              <button class="btn-sim btn-primary-sim" id="btnRunCdp" type="button">演练隔离登录</button>
-              <button class="btn-sim btn-ghost-sim" id="btnResetCdp" type="button">重置</button>
-            </div>
-          </div>
+        <div class="spotlight-grid">
+          <article class="spot-card fx-spot fx-reveal">
+            <span class="spot-kicker">01 · NATIVE TOOL CALLS</span>
+            <h3>真 WebSocket 挂起续跑，不是 Prompt 假模拟</h3>
+            <p class="spot-vs"><span class="vs-old">常见逆向插件：不支持工具调用或频频格式错乱</span><span class="vs-new">我们：原生 connector 设备 + 同 WS 挂起续跑</span></p>
+            <p>自动按 <code>(站点, 账号)</code> 复用 connector 设备上报工具目录；收到 <code>invocation.request</code> 挂起当前 run 并返回标准 <code>tool_calls</code>，Agent 回传结果后沿同一条 WS 续跑多步链式调用。</p>
+          </article>
 
-          <!-- 模式 A：WS 工具调用链路 -->
-          <div class="sim-pane" id="paneWs">
-            <div class="hop-track" aria-label="协议转发链路">
-              <div class="hop-node" data-hop="agent">
-                <span class="hop-tag">CLIENT</span>
-                <strong>任意 Agent</strong>
-                <small>Claude Code · Codex · OpenCode</small>
+          <article class="spot-card fx-spot fx-reveal" style="--d:.08s">
+            <span class="spot-kicker">02 · ZERO-TRACE CDP SIGN-IN</span>
+            <h3>一键隔离登录，绝不碰你日常浏览器</h3>
+            <p class="spot-vs"><span class="vs-old">常见方案：读系统钥匙串 / 扫日常 Chrome 数据库</span><span class="vs-new">我们：全新临时目录 + 127.0.0.1 回环，用完即焚</span></p>
+            <p>弹窗登录始终使用独立临时 <code>--user-data-dir</code>，CDP 仅监听本机回环随机端口并严校验官方域名白名单；登完立刻关窗删除临时目录，无头环境也支持手机/邮箱 OTP。</p>
+          </article>
+
+          <article class="spot-card fx-spot fx-reveal" style="--d:.16s">
+            <span class="spot-kicker">03 · CONCURRENCY &amp; FALLBACK</span>
+            <h3>按账号持锁防串模，断线无缝 HTTP 兜底</h3>
+            <p class="spot-vs"><span class="vs-old">常见痛点：并发请求串模型、WS 断线直接报错</span><span class="vs-new">我们：串行锁切档 + 自动轮询补齐 + 限流透传</span></p>
+            <p>实时发现官方及 BYOK 模型，按账号持锁串行完成「切档 PUT → 发消息 POST」；WS 断线自动降级 HTTP 轮询补齐，透传 <code>reasoning_content</code> 与上游 <code>429 Retry-After</code>。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 协议与隔离登录演练台 -->
+    <section class="section" id="simulator" aria-label="协议与安全演练台">
+      <div class="container">
+        <div class="section-head fx-reveal">
+          <p class="eyebrow">LIVE PROTOCOL SIMULATOR</p>
+          <h2 class="section-title">点一下，看工具调用与隔离登录如何跑通</h2>
+          <p class="section-desc">一步步观察 OpenAI <code>tools[]</code> 在 WebSocket 上如何挂起续跑、WS 断线如何无缝降级，以及 CDP 临时目录如何零残留。</p>
+        </div>
+
+        <div class="fx-beam fx-reveal">
+          <article class="sim-card fx-beam-inner">
+            <div class="sim-toolbar">
+              <div class="sim-tabs" role="tablist" aria-label="演练模式">
+                <button class="sim-tab is-active" type="button" role="tab" data-mode="ws" aria-selected="true">WS 原生工具调用链路</button>
+                <button class="sim-tab" type="button" role="tab" data-mode="cdp" aria-selected="false">浏览器一键隔离登录 (CDP)</button>
               </div>
-              <div class="hop-wire" data-wire="1"><span>OpenAI API</span></div>
-              <div class="hop-node" data-hop="gateway">
-                <span class="hop-tag">GATEWAY</span>
-                <strong>magpie 网关</strong>
-                <small>127.0.0.1:3425</small>
+              <div class="sim-actions" id="wsActions">
+                <button class="btn-sim btn-primary-sim" id="btnRunWs" type="button">模拟 tool_calls 闭环</button>
+                <button class="btn-sim btn-ghost-sim" id="btnRunFallback" type="button">模拟 WS 断线降级</button>
+                <button class="btn-sim btn-ghost-sim" id="btnResetSim" type="button">重置</button>
               </div>
-              <div class="hop-wire" data-wire="2"><span>Plugin Hook</span></div>
-              <div class="hop-node" data-hop="plugin">
-                <span class="hop-tag">PLUGIN</span>
-                <strong>magpie-plugin-today</strong>
-                <small>today · today-global</small>
-              </div>
-              <div class="hop-wire" data-wire="3"><span id="wire3Label">WS + Device Tools</span></div>
-              <div class="hop-node" data-hop="today">
-                <span class="hop-tag">UPSTREAM</span>
-                <strong>Today AI API</strong>
-                <small>todayai.cn · today.ai</small>
+              <div class="sim-actions" id="cdpActions" hidden>
+                <button class="btn-sim btn-primary-sim" id="btnRunCdp" type="button">演练隔离登录</button>
+                <button class="btn-sim btn-ghost-sim" id="btnResetCdp" type="button">重置</button>
               </div>
             </div>
 
-            <div class="trace-split">
-              <div class="trace-panel">
-                <div class="tp-head">
-                  <span class="eyebrow">PROTOCOL TIMELINE</span>
-                  <span class="mono-state" id="wsState">READY</span>
+            <div class="sim-pane" id="paneWs">
+              <div class="hop-track" aria-label="协议转发链路">
+                <div class="hop-node" data-hop="agent">
+                  <span class="hop-tag">CLIENT</span>
+                  <strong>任意 Agent</strong>
+                  <small>Claude Code · Codex · OpenCode</small>
                 </div>
-                <ol class="trace-list" id="wsTraceList">
-                  <li class="t-idle">点击上方「模拟 tool_calls 闭环」或「模拟 WS 断线降级」开始演练。</li>
-                </ol>
+                <div class="hop-wire" data-wire="1"><span>OpenAI API</span></div>
+                <div class="hop-node" data-hop="gateway">
+                  <span class="hop-tag">GATEWAY</span>
+                  <strong>magpie 网关</strong>
+                  <small>127.0.0.1:3425</small>
+                </div>
+                <div class="hop-wire" data-wire="2"><span>Plugin Hook</span></div>
+                <div class="hop-node" data-hop="plugin">
+                  <span class="hop-tag">PLUGIN</span>
+                  <strong>magpie-plugin-today</strong>
+                  <small>today · today-global</small>
+                </div>
+                <div class="hop-wire" data-wire="3"><span id="wire3Label">WS + Device Tools</span></div>
+                <div class="hop-node" data-hop="today">
+                  <span class="hop-tag">UPSTREAM</span>
+                  <strong>Today AI API</strong>
+                  <small>todayai.cn · today.ai</small>
+                </div>
               </div>
 
-              <div class="payload-panel">
-                <div class="tp-head">
-                  <span class="eyebrow">WIRE PAYLOAD INSPECTOR</span>
-                  <span class="mono-dim" id="payloadTitle">schema preview</span>
+              <div class="trace-split">
+                <div class="trace-panel">
+                  <div class="tp-head">
+                    <span class="eyebrow">PROTOCOL TIMELINE</span>
+                    <span class="mono-state" id="wsState">READY</span>
+                  </div>
+                  <ol class="trace-list" id="wsTraceList">
+                    <li class="t-idle">点击上方「模拟 tool_calls 闭环」或「模拟 WS 断线降级」开始演练。</li>
+                  </ol>
                 </div>
-                <pre class="payload-code" id="payloadView">{
+
+                <div class="payload-panel">
+                  <div class="tp-head">
+                    <span class="eyebrow">WIRE PAYLOAD INSPECTOR</span>
+                    <span class="mono-dim" id="payloadTitle">schema preview</span>
+                  </div>
+                  <pre class="payload-code" id="payloadView">{
   "provider": "today | today-global",
   "transport": "wss://.../event.push",
   "deviceTools": "/registry/devices/{id}/tools",
@@ -170,134 +237,77 @@
     "attachments": "data:image/*;base64"
   }
 }</pre>
+                </div>
               </div>
             </div>
-          </div>
 
-          <!-- 模式 B：CDP 一键隔离登录 -->
-          <div class="sim-pane" id="paneCdp" hidden>
-            <div class="cdp-grid">
-              <div class="cdp-step" data-cdp="1">
-                <span class="cdp-num">01</span>
-                <h3>创建全新临时目录</h3>
-                <p>启动本机 Chrome / Edge / Brave 时强制指定全新临时 <code>--user-data-dir</code>，完全隔离日常配置，不碰 Keychain 与 DPAPI。</p>
-                <span class="cdp-badge">IDLE</span>
-              </div>
-              <div class="cdp-step" data-cdp="2">
-                <span class="cdp-num">02</span>
-                <h3>127.0.0.1 回环 CDP</h3>
-                <p>调试端口仅绑定本机回环 <code>127.0.0.1</code> 随机端口，局域网与外部网络均不可访问。</p>
-                <span class="cdp-badge">IDLE</span>
-              </div>
-              <div class="cdp-step" data-cdp="3">
-                <span class="cdp-num">03</span>
-                <h3>严域白名单提取会话</h3>
-                <p>在官方登录页完成扫码 / Google / Apple / 邮箱登录后，仅读取严格匹配 <code>todayai.cn</code> 或 <code>today.ai</code> 的会话 Cookie。</p>
-                <span class="cdp-badge">IDLE</span>
-              </div>
-              <div class="cdp-step" data-cdp="4">
-                <span class="cdp-num">04</span>
-                <h3>自动关窗并销毁现场</h3>
-                <p>凭证落盘到 magpie 独立会话存储后，立即关闭临时浏览器窗口并删除临时目录，零残留。</p>
-                <span class="cdp-badge">IDLE</span>
+            <div class="sim-pane" id="paneCdp" hidden>
+              <div class="cdp-grid">
+                <div class="cdp-step" data-cdp="1">
+                  <span class="cdp-num">01</span>
+                  <h3>创建全新临时目录</h3>
+                  <p>启动本机 Chrome / Edge / Brave 时强制指定全新临时 <code>--user-data-dir</code>，完全隔离日常配置，不碰 Keychain 与 DPAPI。</p>
+                  <span class="cdp-badge">IDLE</span>
+                </div>
+                <div class="cdp-step" data-cdp="2">
+                  <span class="cdp-num">02</span>
+                  <h3>127.0.0.1 回环 CDP</h3>
+                  <p>调试端口仅绑定本机回环 <code>127.0.0.1</code> 随机端口，局域网与外部网络均不可访问。</p>
+                  <span class="cdp-badge">IDLE</span>
+                </div>
+                <div class="cdp-step" data-cdp="3">
+                  <span class="cdp-num">03</span>
+                  <h3>严域白名单提取会话</h3>
+                  <p>完成扫码 / Google / Apple / 邮箱登录后，仅读取严格匹配 <code>todayai.cn</code> 或 <code>today.ai</code> 的会话 Cookie。</p>
+                  <span class="cdp-badge">IDLE</span>
+                </div>
+                <div class="cdp-step" data-cdp="4">
+                  <span class="cdp-num">04</span>
+                  <h3>自动关窗并销毁现场</h3>
+                  <p>凭证落盘到独立会话存储后，立即关闭临时浏览器窗口并删除临时目录，零残留。</p>
+                  <span class="cdp-badge">IDLE</span>
+                </div>
               </div>
             </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 区块 3：核心能力 Bento Grid -->
-    <section class="section" aria-label="核心能力">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">CORE CAPABILITIES</p>
-          <h2 class="section-title">细节打磨到协议层</h2>
-        </div>
-
-        <div class="bento-grid">
-          <article class="b-card span-6">
-            <span class="b-index">01 / NATIVE TOOL CALLING</span>
-            <h3>双站点原生工具调用</h3>
-            <p>请求携带 OpenAI <code>tools[]</code> 时，按 <code>(站点, 账号)</code> 幂等复用 connector 设备并在 WS 握手上报工具目录；收到 <code>invocation.request</code> 挂起当前 run 并返回标准 <code>tool_calls</code>，Agent 回传 <code>role: "tool"</code> 后沿同一条 WebSocket 续跑完成多步工具链。</p>
-          </article>
-
-          <article class="b-card span-6">
-            <span class="b-index">02 / LIVE CATALOG + LOCK</span>
-            <h3>实时模型目录（v2 + v1）与并发防串模</h3>
-            <p>优先拉取 <code>/v1/model-services/catalog</code> 与 <code>selection</code>，自动发现账号全部官方及 BYOK 自定义模型，不可用时回退 <code>/v1/pricing/status</code>；按账号持锁串行执行「切档 PUT → 发消息 POST」，杜绝并发请求串模。</p>
-          </article>
-
-          <article class="b-card span-4">
-            <span class="b-index">03 / STREAMING + FALLBACK</span>
-            <h3>真 WebSocket 流式推送</h3>
-            <p>直连 Today canonical WebSocket（<code>event.push</code>）实时逐段输出；遇到网络波动或代理阻断时自动降级 HTTP 轮询补齐，对话不中断。</p>
-          </article>
-
-          <article class="b-card span-4">
-            <span class="b-index">04 / REASONING & ISOLATION</span>
-            <h3>思考透传与按会话隔离</h3>
-            <p>将思考流原样透传为标准 <code>reasoning_content</code>；默认每个 session 映射独立 task conversation，首轮保留 <code>system</code> 指令，绝不污染主会话、不调用 <code>message-deletions</code> 隐瞒历史。</p>
-          </article>
-
-          <article class="b-card span-4">
-            <span class="b-index">05 / PRIVACY & SSRF-SAFE</span>
-            <h3>防 SSRF 与限流透传</h3>
-            <p>图片附件仅接受 <code>data:image/*;base64</code> 上传至 <code>/v1/files</code>，拒绝拉取任何远程或内网 URL；完整映射额度重置窗口，上游 <code>429</code> 自动透传 <code>Retry-After</code>，<code>TokenKeeper</code> 并发换票自动去重。</p>
-          </article>
-
-          <article class="b-card span-12 b-card-row">
-            <div>
-              <span class="b-index">06 / ZERO DEPENDENCIES</span>
-              <h3>纯 Node ESM，跨平台与 OpenCode 1.x / 2.x 原生支持</h3>
-              <p>零运行时依赖、无原生二进制编译烦恼。在 macOS、Windows（已实机验证）、Linux 自动探测 Chrome / Edge / Brave / Chromium；同时内置 <code>opencode.mjs</code>（1.x）与 <code>opencode2.mjs</code>（2.x）独立入口。</p>
-            </div>
-            <ul class="tech-tags">
-              <li>Node &gt;= 22.19 ESM</li>
-              <li>0 Dependencies</li>
-              <li>WebSocket</li>
-              <li>Loopback CDP</li>
-              <li>magpie Desktop &amp; CLI</li>
-              <li>OpenCode 1.x / 2.x</li>
-            </ul>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 区块 4：三步快速开始 -->
+    <!-- 5. 三步快速上手 -->
     <section class="section" aria-label="快速开始">
       <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">QUICK START</p>
-          <h2 class="section-title">三步接入任意 Agent</h2>
+        <div class="section-head center-head fx-reveal">
+          <p class="eyebrow">30 SECONDS SETUP</p>
+          <h2 class="section-title">三条命令，即刻开用</h2>
+          <p class="section-desc">同时支持 macOS / Windows / Linux，内置 magpie 与 OpenCode 1.x / 2.x 独立入口。</p>
         </div>
 
         <div class="steps-grid">
-          <article class="qs-card">
+          <article class="qs-card fx-spot fx-reveal">
             <span class="qs-num">01</span>
             <h3>安装插件</h3>
-            <p>在 magpie「插件 → 发现」中搜索 <code>Today AI</code> 点击安装，或直接终端执行：</p>
+            <p>在 magpie「插件 → 发现」搜索 <code>Today AI</code> 一键安装，或终端执行：</p>
             <div class="mini-cmd">
               <code>magpie plugin add magpie-plugin-today</code>
               <button class="cmd-copy" type="button" data-copy="magpie plugin add magpie-plugin-today">复制</button>
             </div>
           </article>
 
-          <article class="qs-card">
+          <article class="qs-card fx-spot fx-reveal" style="--d:.08s">
             <span class="qs-num">02</span>
-            <h3>浏览器一键登录</h3>
-            <p>支持国内站与国际站分别登录，无头服务器环境亦支持短信 / 邮箱 OTP 或粘贴 Cookie：</p>
+            <h3>一键隔离登录</h3>
+            <p>支持国内站与国际站分别登录，无头服务器也支持短信 / 邮箱 OTP：</p>
             <div class="mini-cmd">
               <code>magpie plugin login today</code>
               <button class="cmd-copy" type="button" data-copy="magpie plugin login today">复制</button>
             </div>
           </article>
 
-          <article class="qs-card">
+          <article class="qs-card fx-spot fx-reveal" style="--d:.16s">
             <span class="qs-num">03</span>
-            <h3>按需微调选项</h3>
-            <p>选好 <code>today/&lt;model&gt;</code> 或 <code>today-global/&lt;model&gt;</code> 即刻开用，也可用命令自定义隔离与能力开关：</p>
+            <h3>按需微调能力</h3>
+            <p>选中 <code>today/&lt;model&gt;</code> 即可开用，支持自定义任务隔离与工具开关：</p>
             <div class="mini-cmd">
               <code>magpie plugin options today '{"isolation":"task","tools":true}'</code>
               <button class="cmd-copy" type="button" data-copy="magpie plugin options today '{&quot;isolation&quot;:&quot;task&quot;,&quot;tools&quot;:true}'">复制</button>
@@ -306,9 +316,24 @@
         </div>
       </div>
     </section>
+
+    <!-- 6. 广告收尾 CTA -->
+    <section class="cta-section" aria-label="获取插件">
+      <div class="container">
+        <div class="cta-box fx-spot fx-reveal">
+          <p class="eyebrow">MIT LICENSE · ZERO DEPENDENCIES</p>
+          <h2>一个干净、透明、真支持工具调用的双端插件。</h2>
+          <p>源码完全开源，43 项离线测试随时可跑，欢迎 Star 与 PR。</p>
+          <div class="hero-actions">
+            <a class="btn-solid fx-shimmer" href="https://github.com/HQ-YYK/magpie-plugin-today" target="_blank" rel="noopener noreferrer">GitHub 查看源码 ↗</a>
+            <a class="btn-outline" href="https://www.npmjs.com/package/magpie-plugin-today" target="_blank" rel="noopener noreferrer">npm 主页 ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="footer">
+  <footer class="footer page-z">
     <div class="container footer-inner">
       <span class="footer-copy">HQYYK © 2026</span>
       <nav class="footer-links" aria-label="外链汇总">
@@ -326,6 +351,6 @@
     </div>
   </footer>
 
-  <script src="main.js?v=20261213-1"></script>
+  <script src="main.js?v=20261214-1"></script>
 </body>
 </html>

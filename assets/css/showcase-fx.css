@@ -1,0 +1,171 @@
+/* ==========================================================
+   全站作品广告级动效层 · Showcase FX
+   极光光晕 / 滚动入场 / 鼠标聚光灯 / 按钮扫光 / 流光边框 / 3D 视差
+   ========================================================== */
+
+/* 极光背景层 */
+.fx-aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.fx-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(95px);
+  opacity: 0.42;
+  will-change: transform;
+}
+.fx-orb-1 {
+  width: 52vw;
+  height: 52vw;
+  left: -14vw;
+  top: -16vh;
+  background: radial-gradient(circle, var(--fx-c1, rgba(16, 185, 129, 0.32)), transparent 68%);
+  animation: fxDriftA 22s ease-in-out infinite alternate;
+}
+.fx-orb-2 {
+  width: 46vw;
+  height: 46vw;
+  right: -12vw;
+  top: 18vh;
+  background: radial-gradient(circle, var(--fx-c2, rgba(129, 140, 248, 0.28)), transparent 68%);
+  animation: fxDriftB 26s ease-in-out infinite alternate;
+}
+.fx-orb-3 {
+  width: 38vw;
+  height: 38vw;
+  left: 28vw;
+  bottom: -20vh;
+  background: radial-gradient(circle, var(--fx-c3, rgba(56, 189, 248, 0.22)), transparent 68%);
+  animation: fxDriftA 30s ease-in-out infinite alternate-reverse;
+}
+@keyframes fxDriftA {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(7vw, 4vh, 0) scale(1.16); }
+}
+@keyframes fxDriftB {
+  0% { transform: translate3d(0, 0, 0) scale(1.06); }
+  100% { transform: translate3d(-6vw, -5vh, 0) scale(0.94); }
+}
+
+/* 细网格透视底纹 */
+.fx-grid-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 18%, #000 35%, transparent 90%);
+  mask-image: radial-gradient(ellipse 85% 65% at 50% 18%, #000 35%, transparent 90%);
+}
+
+/* 滚动入场（带模糊渐清 + 位移） */
+.fx-reveal {
+  opacity: 0;
+  transform: translateY(28px) scale(0.985);
+  filter: blur(6px);
+  transition:
+    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--d, 0s);
+}
+.fx-reveal.is-in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* 鼠标聚光灯卡片 */
+.fx-spot {
+  position: relative;
+  overflow: hidden;
+}
+.fx-spot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    var(--fx-spot-color, rgba(255, 255, 255, 0.11)),
+    transparent 62%
+  );
+}
+.fx-spot:hover::after { opacity: 1; }
+
+/* 按钮扫光 */
+.fx-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.fx-shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -85%;
+  width: 55%;
+  height: 100%;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+  transform: skewX(-22deg);
+  animation: fxShimmer 2.6s cubic-bezier(0.25, 0.7, 0.2, 1) infinite;
+}
+@keyframes fxShimmer {
+  0% { left: -85%; }
+  55%, 100% { left: 135%; }
+}
+
+/* 流光渐变大标题动画 */
+.fx-grad-flow {
+  background-size: 220% 220%;
+  animation: fxGradMove 7s ease-in-out infinite alternate;
+}
+@keyframes fxGradMove {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+/* 旋转光束边框容器 */
+.fx-beam {
+  position: relative;
+  border-radius: var(--radius, 18px);
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.03) 45%, var(--fx-beam-c, rgba(52, 211, 153, 0.45)));
+}
+.fx-beam > .fx-beam-inner {
+  border-radius: calc(var(--radius, 18px) - 1px);
+  background: var(--bg-surface, #11131A);
+  overflow: hidden;
+}
+
+/* 3D 视差舞台 */
+.fx-tilt-wrap {
+  perspective: 1400px;
+}
+.fx-tilt {
+  transform-style: preserve-3d;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* 悬浮标签呼吸 */
+@keyframes fxFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+.fx-float { animation: fxFloat 5.5s ease-in-out infinite; }
+.fx-float-delay { animation: fxFloat 6.5s ease-in-out 1.4s infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-reveal { opacity: 1 !important; transform: none !important; filter: none !important; }
+  .fx-orb, .fx-shimmer::after, .fx-grad-flow, .fx-float, .fx-float-delay { animation: none !important; }
+}

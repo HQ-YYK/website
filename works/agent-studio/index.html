@@ -3,335 +3,312 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Agent-Studio：本地多 AI 模型可视化编排工作台。支持流水线、审查打回、人工关卡与委派，内置客户数据污点追踪、权限校验与断点续跑。">
-  <meta name="theme-color" content="#090A0E">
+  <meta name="description" content="Agent-Studio：不是聊天框，是一条会打回、可暂停、不泄密的本地多 AI 模型生产线。支持四种连线语义、客户数据污点追踪与 SQLite 断点续跑。">
+  <meta name="theme-color" content="#07080C">
   <title>Agent-Studio · 多模型工作流编排 — HQYYK 作品</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/assets/css/site.css?v=20261125-3">
+  <link rel="stylesheet" href="/assets/css/showcase-fx.css?v=20261214-1">
   <script src="/assets/js/site-chrome.js?v=20261213-1" defer></script>
-  <link rel="stylesheet" href="styles.css?v=20261213-1">
+  <script src="/assets/js/showcase-fx.js?v=20261214-1" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261214-1">
 </head>
 <body>
 
-  <div class="container"><div id="site-topbar" data-route="作品详情" data-bg="off"></div></div>
+  <!-- 广告级极光 + 细网格背景 -->
+  <div class="fx-aurora" aria-hidden="true">
+    <div class="fx-orb fx-orb-1"></div>
+    <div class="fx-orb fx-orb-2"></div>
+    <div class="fx-orb fx-orb-3"></div>
+  </div>
+  <div class="fx-grid-bg" aria-hidden="true"></div>
 
-  <main>
-    <!-- 区块 1：首屏 -->
-    <section class="hero" id="top" aria-label="Agent-Studio 简介">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="badge-row">
-            <span class="pill-badge"><span class="live-dot"></span>PROJECT 03 · AGENT-STUDIO</span>
-            <span class="pill-meta">127.0.0.1 纯本地运行</span>
-          </div>
-          <h1 class="hero-title">让多个 AI 模型<br><span class="grad-text">按你的流程图分工干活</span></h1>
-          <p class="hero-lead">
-            在网页画布上编排流水线、审查打回、人工关卡与委派，或直接写一份 YAML。每一步的输出、花费、权限与数据流向实时可见；中途暂停或打回后，已完成节点无需重跑。
-          </p>
+  <div class="container page-z"><div id="site-topbar" data-route="作品详情" data-bg="off"></div></div>
 
-          <div class="hero-actions">
-            <a class="btn-solid" href="#workbench">体验互动编排台 ↓</a>
-            <a class="btn-outline" href="https://github.com/HQ-YYK/Agent-Studio" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a>
-          </div>
-
-          <div class="cmd-pill" role="group" aria-label="启动命令">
-            <span class="cmd-prompt">$</span>
-            <code id="heroCmd">uv run agent-studio serve --open</code>
-            <button class="cmd-copy" type="button" data-copy="uv run agent-studio serve --open" aria-label="复制启动命令">复制</button>
-          </div>
-
-          <dl class="hero-stats">
-            <div><dt>连线语义</dt><dd>4 种</dd></div>
-            <div><dt>持久化</dt><dd>SQLite 续跑</dd></div>
-            <div><dt>隐私防线</dt><dd>污点追踪</dd></div>
-            <div><dt>同步模式</dt><dd>画布 ↔ YAML</dd></div>
-          </dl>
+  <main class="page-z">
+    <!-- 1. 电影感居中广告首屏 -->
+    <section class="hero" id="top" aria-label="Agent-Studio 发布首屏">
+      <div class="container hero-center">
+        <div class="badge-row fx-reveal">
+          <span class="pill-badge"><span class="live-dot"></span>PROJECT 02 · AGENT-STUDIO</span>
+          <span class="pill-meta">127.0.0.1 纯本地多模型编排引擎</span>
         </div>
 
-        <!-- 右侧：实时架构预览窗 -->
-        <div class="hero-preview" aria-label="工作流预览窗口">
-          <div class="window-chrome">
-            <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-            <span class="win-title">live-demo.yaml — 127.0.0.1:8765</span>
-            <span class="win-pill">VALIDATED</span>
-          </div>
-          <div class="preview-stage">
-            <svg class="preview-edges" viewBox="0 0 460 280" fill="none" aria-hidden="true">
-              <defs>
-                <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#818CF8"/>
-                </marker>
-                <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#F43F5E"/>
-                </marker>
-                <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
-                </marker>
-                <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
-                </marker>
-              </defs>
-              <!-- brief -> writer -->
-              <path class="p-edge e-pipe" d="M 118 68 C 145 68, 145 68, 172 68" marker-end="url(#arr-indigo)"/>
-              <!-- writer -> checker -->
-              <path class="p-edge e-rev" d="M 296 68 C 325 68, 325 68, 350 68" marker-end="url(#arr-rose)"/>
-              <!-- checker reject loop back to writer -->
-              <path class="p-edge e-loop" d="M 392 104 C 392 138, 234 138, 234 104" marker-end="url(#arr-rose)"/>
-              <!-- checker -> human gate -->
-              <path class="p-edge e-gate" d="M 392 104 C 392 162, 160 156, 160 194" marker-end="url(#arr-amber)"/>
-              <!-- human gate -> summarizer -->
-              <path class="p-edge e-del" d="M 226 226 C 266 226, 266 226, 304 226" marker-end="url(#arr-cyan)"/>
-            </svg>
+        <h1 class="hero-title fx-reveal" style="--d:.08s">
+          不是聊天框。<br>
+          是一条<span class="grad-text fx-grad-flow">会打回、可暂停、不泄密</span>的<br>
+          AI 生产线。
+        </h1>
 
-            <div class="p-node n-input" style="left: 16px; top: 38px;">
-              <span class="p-tag">INPUT</span>
-              <strong>brief.md</strong>
-              <small>client_data: true</small>
-            </div>
-            <div class="p-node n-claude" style="left: 174px; top: 38px;">
-              <span class="p-tag">CLAUDE</span>
-              <strong>writer</strong>
-              <small>group/claude[1m]</small>
-            </div>
-            <div class="p-node n-openai" style="left: 352px; top: 38px;">
-              <span class="p-tag">DEEPSEEK</span>
-              <strong>checker</strong>
-              <small>review · max 2</small>
-            </div>
-            <div class="p-node n-human" style="left: 96px; top: 196px;">
-              <span class="p-tag">HUMAN GATE</span>
-              <strong>人工审批</strong>
-              <small>批准 / 打回 / 终止</small>
-            </div>
-            <div class="p-node n-gemini" style="left: 306px; top: 196px;">
-              <span class="p-tag">GEMINI</span>
-              <strong>summarizer</strong>
-              <small>agy CLI 汇总要点</small>
-            </div>
+        <p class="hero-lead fx-reveal" style="--d:.16s">
+          让 Claude 写方案、DeepSeek 审查打回、人工关卡拍板批准、Gemini 整理交付——画在画布上或写成一份 YAML，每步输出、花费与权限实时透明；客户数据跨界直接标红拒跑，中途停电也能断点秒续。
+        </p>
 
-            <span class="p-edge-label" style="left: 274px; top: 118px;">review 打回重写</span>
-          </div>
-          <div class="preview-foot">
-            <span>4 节点 · 4 连线 · 隐私白名单已开启</span>
-            <a href="#workbench">在下方亲自试跑 →</a>
+        <div class="hero-actions fx-reveal" style="--d:.22s">
+          <a class="btn-solid fx-shimmer" href="#workbench">亲自试跑互动编排台 ↓</a>
+          <a class="btn-outline" href="https://github.com/HQ-YYK/Agent-Studio" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a>
+        </div>
+
+        <div class="cmd-pill fx-reveal" style="--d:.28s" role="group" aria-label="启动命令">
+          <span class="cmd-prompt">$</span>
+          <code id="heroCmd">uv run agent-studio serve --open</code>
+          <button class="cmd-copy" type="button" data-copy="uv run agent-studio serve --open">复制</button>
+        </div>
+
+        <!-- 3D 视差悬浮画布舞台 -->
+        <div class="hero-stage-wrap fx-tilt-wrap fx-reveal" style="--d:.34s">
+          <div class="float-chip fc-left fx-float">🔒 client_data 污点越权硬拦截</div>
+          <div class="float-chip fc-right fx-float-delay">💾 SQLite 断点落盘 · 停电不重跑</div>
+
+          <div class="fx-beam fx-tilt" data-tilt="5">
+            <div class="fx-beam-inner hero-preview">
+              <div class="window-chrome">
+                <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="win-title">live-demo.yaml — 127.0.0.1:8765</span>
+                <span class="win-pill">PRIVACY VERIFIED</span>
+              </div>
+              <div class="preview-stage">
+                <svg class="preview-edges" viewBox="0 0 760 270" fill="none" aria-hidden="true">
+                  <path class="p-edge e-pipe" d="M 162 84 C 204 84, 204 84, 246 84"/>
+                  <path class="p-edge e-rev" d="M 412 84 C 454 84, 454 84, 496 84"/>
+                  <path class="p-edge e-loop" d="M 578 124 C 578 176, 328 176, 328 124"/>
+                  <path class="p-edge e-gate" d="M 578 124 C 578 214, 290 198, 290 218"/>
+                  <path class="p-edge e-del" d="M 380 226 C 430 226, 430 226, 480 226"/>
+                </svg>
+
+                <div class="p-node n-input" style="left: 2.5%; top: 18%;">
+                  <span class="p-tag">INPUT · TAINTED</span>
+                  <strong>brief.md</strong>
+                  <small>client_data: true</small>
+                </div>
+                <div class="p-node n-claude" style="left: 32.5%; top: 18%;">
+                  <span class="p-tag">CLAUDE</span>
+                  <strong>writer</strong>
+                  <small>group/claude[1m]</small>
+                </div>
+                <div class="p-node n-openai" style="left: 65.5%; top: 18%;">
+                  <span class="p-tag">DEEPSEEK</span>
+                  <strong>checker</strong>
+                  <small>review · max 2</small>
+                </div>
+                <div class="p-node n-human" style="left: 25%; top: 70%;">
+                  <span class="p-tag">HUMAN GATE</span>
+                  <strong>人工审批关卡</strong>
+                  <small>批准 / 带意见打回</small>
+                </div>
+                <div class="p-node n-gemini" style="left: 63.5%; top: 70%;">
+                  <span class="p-tag">GEMINI</span>
+                  <strong>summarizer</strong>
+                  <small>agy CLI 汇总交付</small>
+                </div>
+
+                <span class="p-edge-label" style="left: 52%; top: 53%;">review 自动打回重写</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 区块 2：交互式编排与执行演示台 -->
-    <section class="section" id="workbench" aria-label="交互式流程演示台">
+    <!-- 2. 巨型数字冲击条 -->
+    <section class="metrics-band" aria-label="核心指标">
+      <div class="container metrics-grid">
+        <div class="metric-item fx-reveal">
+          <p class="metric-num"><span class="fx-count" data-to="4">4</span><span class="m-unit">种</span></p>
+          <p class="metric-label">一等协作连线<br>流水线 · 审查打回 · 人工关卡 · 委派</p>
+        </div>
+        <div class="metric-item fx-reveal" style="--d:.08s">
+          <p class="metric-num"><span class="fx-count" data-to="0">0</span><span class="m-unit">越权</span></p>
+          <p class="metric-label">引擎级污点追踪<br>客户数据流向非白名单直接拒跑</p>
+        </div>
+        <div class="metric-item fx-reveal" style="--d:.16s">
+          <p class="metric-num"><span class="fx-count" data-to="100" data-suffix="%">100%</span></p>
+          <p class="metric-label">本地 SQLite 断点续跑<br>停在审批或报错，已完成步不重烧钱</p>
+        </div>
+        <div class="metric-item fx-reveal" style="--d:.24s">
+          <p class="metric-num"><span class="fx-count" data-to="0" data-prefix="$">$0</span></p>
+          <p class="metric-label">内置假节点工作流<br>不配 Key 也能 5 分钟跑通完整闭环</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 突出我们的核心卖点：对比传统做法 -->
+    <section class="section" aria-label="为什么与众不同">
       <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">INTERACTIVE WORKBENCH</p>
-          <h2 class="section-title">交互式流程演练台</h2>
-          <p class="section-desc">点击「运行流程」体验完整的审查打回与人工审批闭环，或切换「模拟隐私越权」查看客户数据污点拦截。</p>
+        <div class="section-head center-head fx-reveal">
+          <p class="eyebrow">WHY AGENT-STUDIO</p>
+          <h2 class="section-title">别人做“多轮对话”，我们做“可控工程流水线”</h2>
+          <p class="section-desc">把多模型协作里最痛的三个坑——隐私泄密、返工烧钱、权限失控——直接写进执行引擎的硬约束。</p>
         </div>
 
-        <article class="wb-card">
-          <div class="wb-toolbar">
-            <div class="wb-tb-left">
-              <span class="mono-id">03 / Agent-Studio</span>
-              <ol class="wb-steps" aria-label="执行阶段">
-                <li class="step" data-step="1"><span class="s-dot"></span>① 校验</li>
-                <li class="s-sep">→</li>
-                <li class="step" data-step="2"><span class="s-dot"></span>② 审查打回</li>
-                <li class="s-sep">→</li>
-                <li class="step" data-step="3"><span class="s-dot"></span>③ 人工关卡</li>
-                <li class="s-sep">→</li>
-                <li class="step" data-step="4"><span class="s-dot"></span>④ 完成归档</li>
-              </ol>
-            </div>
-            <div class="wb-tb-right">
-              <label class="privacy-switch" title="开启后将 checker 切换为非白名单模型，演示客户数据污点拦截">
-                <input type="checkbox" id="wbLeakToggle">
-                <span class="sw-track"></span>
-                <span class="sw-label">模拟隐私越权</span>
-              </label>
-              <button class="btn-wb btn-run" id="wbRunBtn" type="button">运行流程</button>
-              <button class="btn-wb btn-ghost" id="wbResetBtn" type="button">重置</button>
-            </div>
-          </div>
+        <div class="spotlight-grid">
+          <article class="spot-card fx-spot fx-reveal">
+            <span class="spot-kicker">01 · PRIVACY TAINT ENGINE</span>
+            <h3>客户数据不靠自觉，靠引擎硬拦截</h3>
+            <p class="spot-vs"><span class="vs-old">传统做法：人工小心翼翼别发错模型</span><span class="vs-new">我们：标记沿全链路自动传播，越权即拒跑</span></p>
+            <p>输入打上 <code>client_data: true</code> 后，所有下游产出自动带标。只要任意节点不在 <code>agent-studio.privacy.yaml</code> 白名单内，画布直接标红路径，保存、运行、续跑全部拦截。</p>
+          </article>
 
-          <div class="wb-body">
-            <!-- 左侧：可交互画布 -->
-            <div class="wb-canvas" id="wbCanvas">
-              <div class="wb-banner" id="wbBanner" hidden></div>
+          <article class="spot-card fx-spot fx-reveal" style="--d:.08s">
+            <span class="spot-kicker">02 · REVIEW LOOP &amp; HUMAN GATE</span>
+            <h3>天生支持“打回重写”与“人工拍板”</h3>
+            <p class="spot-vs"><span class="vs-old">传统做法：一条线跑完，质量好坏全靠祈祷</span><span class="vs-new">我们：审查不通过自动打回，关键节点停下等你</span></p>
+            <p><code>review</code> 连线支持自动循环打回并设 <code>max_rejects</code> 上限；<code>human</code> 关卡把中间产物停在网页与 CLI 前，等你点「批准」或写一句意见打回重写。</p>
+          </article>
 
-              <svg class="wb-svg" id="wbSvg" viewBox="0 0 760 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-                <!-- 连线路径 -->
-                <g class="wb-edges">
-                  <path id="edge-brief-writer" class="wb-edge" d="M 164 110 C 204 110, 204 110, 244 110"/>
-                  <path id="edge-writer-checker" class="wb-edge" d="M 424 110 C 464 110, 464 110, 504 110"/>
-                  <path id="edge-checker-reject" class="wb-edge is-dashed" d="M 594 156 C 594 214, 334 214, 334 156"/>
-                  <path id="edge-checker-human" class="wb-edge" d="M 594 156 C 594 246, 250 236, 250 282"/>
-                  <path id="edge-human-sum" class="wb-edge" d="M 340 326 C 392 326, 392 326, 444 326"/>
-                </g>
-              </svg>
+          <article class="spot-card fx-spot fx-reveal" style="--d:.16s">
+            <span class="spot-kicker">03 · RESUMABLE &amp; SANDBOXED</span>
+            <h3>停电断点秒续，目录命令精确锁死</h3>
+            <p class="spot-vs"><span class="vs-old">传统做法：中途断掉从头再花一遍 Token</span><span class="vs-new">我们：SQLite 全程审计落盘，只跑没做完的步</span></p>
+            <p>每步输出、工具调用、花费与权限校验全部落盘本地 <code>runs/agent-studio.db</code>；每个节点只能碰自己被授权的 <code>dirs</code> 与命令前缀。</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-              <!-- 语义标签 -->
-              <span class="edge-pill" data-edge="brief-writer" style="left: 26.8%; top: 22.5%;">pipeline</span>
-              <span class="edge-pill" data-edge="writer-checker" style="left: 61%; top: 22.5%;">review</span>
-              <span class="edge-pill is-reject" data-edge="checker-reject" style="left: 61%; top: 48.5%;">打回重写 (max 2)</span>
-              <span class="edge-pill" data-edge="checker-human" style="left: 41%; top: 60%;">human gate</span>
-              <span class="edge-pill" data-edge="human-sum" style="left: 51.5%; top: 76.5%;">pipeline</span>
+    <!-- 4. 交互式编排与执行演练台 -->
+    <section class="section" id="workbench" aria-label="交互式流程演练台">
+      <div class="container">
+        <div class="section-head fx-reveal">
+          <p class="eyebrow">LIVE INTERACTIVE DEMO</p>
+          <h2 class="section-title">别光看介绍，点一下「运行流程」亲自试跑</h2>
+          <p class="section-desc">体验完整闭环（审查打回 → 人工审批放行或带意见打回），或打开右上角「模拟隐私越权」亲眼看污点追踪如何标红拦死。</p>
+        </div>
 
-              <!-- 节点卡片 -->
-              <button class="dag-node is-selected" type="button" data-node="brief" style="left: 2.6%; top: 16%;">
-                <div class="dn-head"><span class="dn-type t-input">INPUT</span><span class="dn-state">READY</span></div>
-                <div class="dn-name">brief.md</div>
-                <div class="dn-sub">client_data: true</div>
-              </button>
-
-              <button class="dag-node" type="button" data-node="writer" style="left: 32.1%; top: 16%;">
-                <div class="dn-head"><span class="dn-type t-claude">CLAUDE</span><span class="dn-state">IDLE</span></div>
-                <div class="dn-name">writer</div>
-                <div class="dn-sub">magpie · claude[1m]</div>
-              </button>
-
-              <button class="dag-node" type="button" data-node="checker" style="left: 66.3%; top: 16%;">
-                <div class="dn-head"><span class="dn-type t-openai">OPENAI</span><span class="dn-state">IDLE</span></div>
-                <div class="dn-name">checker</div>
-                <div class="dn-sub" id="checkerSub">magpie · claude-check</div>
-              </button>
-
-              <button class="dag-node" type="button" data-node="human" style="left: 21%; top: 70.5%;">
-                <div class="dn-head"><span class="dn-type t-human">GATE</span><span class="dn-state">IDLE</span></div>
-                <div class="dn-name">human_gate</div>
-                <div class="dn-sub">人工批准 / 打回</div>
-              </button>
-
-              <button class="dag-node" type="button" data-node="summarizer" style="left: 58.4%; top: 70.5%;">
-                <div class="dn-head"><span class="dn-type t-gemini">GEMINI</span><span class="dn-state">IDLE</span></div>
-                <div class="dn-name">summarizer</div>
-                <div class="dn-sub">agy CLI · 整理要点</div>
-              </button>
+        <div class="fx-beam fx-reveal">
+          <article class="wb-card fx-beam-inner">
+            <div class="wb-toolbar">
+              <div class="wb-tb-left">
+                <span class="mono-id">02 / Agent-Studio</span>
+                <ol class="wb-steps" aria-label="执行阶段">
+                  <li class="step" data-step="1"><span class="s-dot"></span>① 校验</li>
+                  <li class="s-sep">→</li>
+                  <li class="step" data-step="2"><span class="s-dot"></span>② 审查打回</li>
+                  <li class="s-sep">→</li>
+                  <li class="step" data-step="3"><span class="s-dot"></span>③ 人工关卡</li>
+                  <li class="s-sep">→</li>
+                  <li class="step" data-step="4"><span class="s-dot"></span>④ 完成归档</li>
+                </ol>
+              </div>
+              <div class="wb-tb-right">
+                <label class="privacy-switch" title="开启后将 checker 切换为非白名单模型，演示客户数据污点拦截">
+                  <input type="checkbox" id="wbLeakToggle">
+                  <span class="sw-track"></span>
+                  <span class="sw-label">模拟隐私越权</span>
+                </label>
+                <button class="btn-wb btn-run" id="wbRunBtn" type="button">运行流程</button>
+                <button class="btn-wb btn-ghost" id="wbResetBtn" type="button">重置</button>
+              </div>
             </div>
 
-            <!-- 右侧：实时审查与审批面板 -->
-            <aside class="wb-inspector">
-              <dl class="readout-grid">
-                <div><dt>RUN ID</dt><dd id="roRunId">—</dd></div>
-                <div><dt>STATUS</dt><dd id="roStatus">IDLE</dd></div>
-                <div><dt>REJECTS</dt><dd id="roRejects">0 / 2</dd></div>
-                <div><dt>EST. COST</dt><dd id="roCost">$0.000</dd></div>
-              </dl>
+            <div class="wb-body">
+              <div class="wb-canvas" id="wbCanvas">
+                <div class="wb-banner" id="wbBanner" hidden></div>
 
-              <!-- 人工审批交互盒（停在关卡时展开） -->
-              <div class="gate-box" id="wbGateBox" hidden>
-                <div class="gate-head">
-                  <span class="gate-badge">WAITING FOR HUMAN</span>
-                  <strong>人工关卡等待决定</strong>
-                </div>
-                <p class="gate-preview" id="wbGatePreview">writer 已按 checker 意见修订第 2 版方案，覆盖全部需求条款。是否放行给 summarizer？</p>
-                <input class="gate-input" id="wbFeedback" type="text" placeholder="可选：输入打回意见（如：补充风险评估）">
-                <div class="gate-actions">
-                  <button class="btn-wb btn-approve" id="wbApproveBtn" type="button">批准放行</button>
-                  <button class="btn-wb btn-reject" id="wbRejectBtn" type="button">打回重写</button>
-                </div>
+                <svg class="wb-svg" id="wbSvg" viewBox="0 0 760 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                  <g class="wb-edges">
+                    <path id="edge-brief-writer" class="wb-edge" d="M 164 110 C 204 110, 204 110, 244 110"/>
+                    <path id="edge-writer-checker" class="wb-edge" d="M 424 110 C 464 110, 464 110, 504 110"/>
+                    <path id="edge-checker-reject" class="wb-edge is-dashed" d="M 594 156 C 594 214, 334 214, 334 156"/>
+                    <path id="edge-checker-human" class="wb-edge" d="M 594 156 C 594 246, 250 236, 250 282"/>
+                    <path id="edge-human-sum" class="wb-edge" d="M 340 326 C 392 326, 392 326, 444 326"/>
+                  </g>
+                </svg>
+
+                <span class="edge-pill" data-edge="brief-writer" style="left: 26.8%; top: 22.5%;">pipeline</span>
+                <span class="edge-pill" data-edge="writer-checker" style="left: 61%; top: 22.5%;">review</span>
+                <span class="edge-pill is-reject" data-edge="checker-reject" style="left: 61%; top: 48.5%;">打回重写 (max 2)</span>
+                <span class="edge-pill" data-edge="checker-human" style="left: 41%; top: 60%;">human gate</span>
+                <span class="edge-pill" data-edge="human-sum" style="left: 51.5%; top: 76.5%;">pipeline</span>
+
+                <button class="dag-node is-selected" type="button" data-node="brief" style="left: 2.6%; top: 16%;">
+                  <div class="dn-head"><span class="dn-type t-input">INPUT</span><span class="dn-state">READY</span></div>
+                  <div class="dn-name">brief.md</div>
+                  <div class="dn-sub">client_data: true</div>
+                </button>
+
+                <button class="dag-node" type="button" data-node="writer" style="left: 32.1%; top: 16%;">
+                  <div class="dn-head"><span class="dn-type t-claude">CLAUDE</span><span class="dn-state">IDLE</span></div>
+                  <div class="dn-name">writer</div>
+                  <div class="dn-sub">magpie · claude[1m]</div>
+                </button>
+
+                <button class="dag-node" type="button" data-node="checker" style="left: 66.3%; top: 16%;">
+                  <div class="dn-head"><span class="dn-type t-openai">OPENAI</span><span class="dn-state">IDLE</span></div>
+                  <div class="dn-name">checker</div>
+                  <div class="dn-sub" id="checkerSub">magpie · claude-review</div>
+                </button>
+
+                <button class="dag-node" type="button" data-node="human" style="left: 21%; top: 70.5%;">
+                  <div class="dn-head"><span class="dn-type t-human">GATE</span><span class="dn-state">IDLE</span></div>
+                  <div class="dn-name">human_gate</div>
+                  <div class="dn-sub">人工批准 / 打回</div>
+                </button>
+
+                <button class="dag-node" type="button" data-node="summarizer" style="left: 58.4%; top: 70.5%;">
+                  <div class="dn-head"><span class="dn-type t-gemini">GEMINI</span><span class="dn-state">IDLE</span></div>
+                  <div class="dn-name">summarizer</div>
+                  <div class="dn-sub">agy CLI · 整理要点</div>
+                </button>
               </div>
 
-              <!-- 选中节点详情 -->
-              <div class="inspector-card" id="wbNodeDetail">
-                <div class="ic-head">
-                  <span class="eyebrow" id="icType">INPUT NODE</span>
-                  <strong id="icTitle">brief.md</strong>
+              <aside class="wb-inspector">
+                <dl class="readout-grid">
+                  <div><dt>RUN ID</dt><dd id="roRunId">—</dd></div>
+                  <div><dt>STATUS</dt><dd id="roStatus">IDLE</dd></div>
+                  <div><dt>REJECTS</dt><dd id="roRejects">0 / 2</dd></div>
+                  <div><dt>EST. COST</dt><dd id="roCost">$0.000</dd></div>
+                </dl>
+
+                <div class="gate-box" id="wbGateBox" hidden>
+                  <div class="gate-head">
+                    <span class="gate-badge">WAITING FOR HUMAN</span>
+                    <strong>人工关卡等待决定</strong>
+                  </div>
+                  <p class="gate-preview" id="wbGatePreview">writer 已按 checker 意见修订第 2 版方案，是否放行？</p>
+                  <input class="gate-input" id="wbFeedback" type="text" placeholder="可选：输入打回意见（如：补充风险评估）">
+                  <div class="gate-actions">
+                    <button class="btn-wb btn-approve" id="wbApproveBtn" type="button">批准放行</button>
+                    <button class="btn-wb btn-reject" id="wbRejectBtn" type="button">打回重写</button>
+                  </div>
                 </div>
-                <p class="ic-desc" id="icDesc">携带 client_data: true 标记的原始需求文档。该标记会沿着所有下游连线自动传播。</p>
-                <pre class="ic-code" id="icMeta">file: inputs/brief.md
+
+                <div class="inspector-card" id="wbNodeDetail">
+                  <div class="ic-head">
+                    <span class="eyebrow" id="icType">INPUT NODE</span>
+                    <strong id="icTitle">brief.md</strong>
+                  </div>
+                  <p class="ic-desc" id="icDesc">携带 client_data: true 标记的原始需求文档。</p>
+                  <pre class="ic-code" id="icMeta">file: inputs/brief.md
 client_data: true</pre>
-              </div>
-
-              <!-- 实时运行日志 -->
-              <div class="log-box">
-                <div class="log-head">
-                  <span class="eyebrow">EVENT STREAM · SQLITE</span>
-                  <span class="mono-dim" id="logCount">0 events</span>
                 </div>
-                <ul class="log-list" id="wbLogList">
-                  <li class="log-empty">点击上方「运行流程」观察节点流转与断点记录。</li>
-                </ul>
-              </div>
-            </aside>
-          </div>
-        </article>
-      </div>
-    </section>
 
-    <!-- 区块 3：核心能力 Bento Grid -->
-    <section class="section" aria-label="核心能力">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">ARCHITECTURE & CAPABILITIES</p>
-          <h2 class="section-title">为真实多模型协作而建</h2>
-        </div>
-
-        <div class="bento-grid">
-          <article class="b-card span-7">
-            <span class="b-index">01 / EDGE SEMANTICS</span>
-            <h3>四种连线语义，覆盖协作全链路</h3>
-            <p>不只是简单的 DAG 串联。内建四种面向 Agent 协作的一等连线原语，自动处理循环上限、审批挂起与子任务回调。</p>
-            <div class="edge-chips">
-              <div class="e-chip"><strong>pipeline</strong><span>上游产出直接交给下游</span></div>
-              <div class="e-chip"><strong>review</strong><span>下游审查可打回，超限转人工</span></div>
-              <div class="e-chip"><strong>human</strong><span>停在关卡，批准后才继续</span></div>
-              <div class="e-chip"><strong>delegate</strong><span>运行时委派子任务并取回结果</span></div>
+                <div class="log-box">
+                  <div class="log-head">
+                    <span class="eyebrow">EVENT STREAM · SQLITE</span>
+                    <span class="mono-dim" id="logCount">0 events</span>
+                  </div>
+                  <ul class="log-list" id="wbLogList">
+                    <li class="log-empty">点击上方「运行流程」观察节点流转与断点记录。</li>
+                  </ul>
+                </div>
+              </aside>
             </div>
-          </article>
-
-          <article class="b-card span-5">
-            <span class="b-index">02 / PRIVACY TAINT</span>
-            <h3>客户数据污点追踪</h3>
-            <p>标了 <code>client_data: true</code> 的输入及其下游衍生内容全部自动带标。节点须同时满足 <code>can_see_client_data</code> 与 <code>agent-studio.privacy.yaml</code> 白名单，否则保存、运行与续跑全部拒绝，画布直接标红越权连线。</p>
-          </article>
-
-          <article class="b-card span-4">
-            <span class="b-index">03 / PERMISSIONS</span>
-            <h3>细粒度目录与命令沙箱</h3>
-            <p>每个节点可声明 <code>dirs</code> 读写边界、<code>write_files</code> 开关与 <code>commands</code> 命令前缀白名单，所有工具调用与权限判断由引擎实时校验并入库审计。</p>
-          </article>
-
-          <article class="b-card span-4">
-            <span class="b-index">04 / RESUMABLE RUNS</span>
-            <h3>SQLite 断点续跑</h3>
-            <p>每次运行生成独立 <code>run_id</code>，完整落盘在本地 <code>runs/agent-studio.db</code>。等审批、报错或关机重启后执行 <code>resume</code>，已完成步骤直接复用缓存，不花冤枉钱。</p>
-          </article>
-
-          <article class="b-card span-4">
-            <span class="b-index">05 / CANVAS ↔ YAML</span>
-            <h3>可视化画布与 YAML 双向同步</h3>
-            <p>前端基于 React + React Flow 构建，拖拉连线即时校验；写回 YAML 时完整保留你的手写注释与字段顺序，代码审查与 Git 版本管理同样顺手。</p>
-          </article>
-
-          <article class="b-card span-12 b-card-row">
-            <div>
-              <span class="b-index">06 / SCHEDULE & COMPARE</span>
-              <h3>定时运行与多模型同题评测</h3>
-              <p>支持 Cron 定时触发（默认防重叠跳过，可设 <code>overlap: allow</code>）；内建 <code>compare</code> 命令让多个模型答同一组选择题（支持 <code>--think</code> 推理模式），自动按标准答案打分并输出 Markdown 对比报告。</p>
-            </div>
-            <ul class="tech-tags">
-              <li>Python + uv</li>
-              <li>React + React Flow</li>
-              <li>SQLite</li>
-              <li>YAML</li>
-              <li>Claude / OpenAI / Gemini</li>
-              <li>127.0.0.1 Local-only</li>
-            </ul>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 区块 4：快速上手与配置示例 -->
+    <!-- 5. 画布 ↔ YAML + 定时 + 模型评测 -->
     <section class="section" aria-label="配置与命令行示例">
       <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">QUICK START</p>
-          <h2 class="section-title">一份 YAML，或几条命令</h2>
+        <div class="section-head fx-reveal">
+          <p class="eyebrow">CANVAS ↔ YAML · CLI · COMPARE</p>
+          <h2 class="section-title">可视化拖拉，也尊重你手写的每一行 YAML</h2>
+          <p class="section-desc">画布修改写回 YAML 时完整保留注释与字段顺序；支持 Cron 防重叠定时与多模型同题打分评测。</p>
         </div>
 
-        <div class="code-shell">
+        <div class="code-shell fx-reveal">
           <div class="code-tabs" role="tablist" aria-label="代码示例切换">
             <button class="c-tab is-active" type="button" role="tab" data-tab="yaml" aria-selected="true">workflow.yaml</button>
             <button class="c-tab" type="button" role="tab" data-tab="cli" aria-selected="false">命令行 CLI</button>
@@ -342,9 +319,24 @@ client_data: true</pre>
         </div>
       </div>
     </section>
+
+    <!-- 6. 广告收尾 CTA -->
+    <section class="cta-section" aria-label="开始使用">
+      <div class="container">
+        <div class="cta-box fx-spot fx-reveal">
+          <p class="eyebrow">OPEN SOURCE · LOCAL-FIRST</p>
+          <h2>把 AI 协作从“碰运气”变成“可复现的工程”。</h2>
+          <p>Python + React Flow + SQLite，完全本地运行，五分钟免费跑通假节点闭环。</p>
+          <div class="hero-actions">
+            <a class="btn-solid fx-shimmer" href="https://github.com/HQ-YYK/Agent-Studio" target="_blank" rel="noopener noreferrer">前往 GitHub 查看源码 ↗</a>
+            <a class="btn-outline" href="/">查看其他作品</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="footer">
+  <footer class="footer page-z">
     <div class="container footer-inner">
       <span class="footer-copy">HQYYK © 2026</span>
       <nav class="footer-links" aria-label="外链汇总">
@@ -360,6 +352,6 @@ client_data: true</pre>
     </div>
   </footer>
 
-  <script src="main.js?v=20261213-1"></script>
+  <script src="main.js?v=20261214-1"></script>
 </body>
 </html>

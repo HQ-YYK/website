@@ -8,8 +8,10 @@
   <title>CloudHub · 私人云盘 — HQYYK 作品</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/assets/css/site.css?v=20261125-3">
+  <link rel="stylesheet" href="/assets/css/showcase-fx.css?v=20261214-1">
   <script src="/assets/js/site-chrome.js?v=20261213-1" defer></script>
-  <link rel="stylesheet" href="styles.css?v=20261125-3">
+  <script src="/assets/js/showcase-fx.js?v=20261214-1" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261214-1">
 </head>
 <body>
 
@@ -37,20 +39,47 @@
     <section class="metrics" aria-label="关键数字">
       <div class="wrap metrics-grid">
         <div class="metric reveal">
-          <p class="metric-num">0</p>
+          <p class="metric-num"><span class="fx-count" data-to="0">0</span></p>
           <p class="metric-label">台服务器要维护</p>
         </div>
         <div class="metric reveal">
-          <p class="metric-num">$0</p>
+          <p class="metric-num"><span class="fx-count" data-to="0" data-prefix="$">$0</span></p>
           <p class="metric-label">每月托管成本 · Pages 免费套餐</p>
         </div>
         <div class="metric reveal">
-          <p class="metric-num">100%</p>
+          <p class="metric-num"><span class="fx-count" data-to="100" data-suffix="%">100%</span></p>
           <p class="metric-label">私人 · 无公开注册</p>
         </div>
         <div class="metric reveal">
-          <p class="metric-num">2</p>
+          <p class="metric-num"><span class="fx-count" data-to="2">2</span></p>
           <p class="metric-label">层存储 · D1 元数据 + Drive 文件（进行中）</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 2.5 重点对比：为什么选 CloudHub ══════════ -->
+    <section class="compare-sec" aria-label="核心差异对比">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">CORE FOCUS · OUR EDGE</p>
+          <h2 class="section-title">为什么不用公开网盘，也不折腾自建 NAS？</h2>
+        </div>
+        <div class="compare-grid">
+          <article class="cmp-card fx-spot reveal">
+            <span class="cmp-tag">VS 公开网盘</span>
+            <h3>不限速、不扫盘、管理员也看不到</h3>
+            <p class="cmp-vs"><span class="old">公开网盘：限速会员、敏感和谐、平台随时读文件</span><span class="new">CloudHub：无公开注册 + 架构级隐私隔离</span></p>
+          </article>
+          <article class="cmp-card fx-spot reveal">
+            <span class="cmp-tag">VS 自建服务器 / NAS</span>
+            <h3>零硬件、零续费、零半夜运维</h3>
+            <p class="cmp-vs"><span class="old">自建机器：买盘买带宽、续证书、修系统补丁</span><span class="new">CloudHub：Cloudflare 边缘免费套餐，$0 托管</span></p>
+          </article>
+          <article class="cmp-card fx-spot reveal">
+            <span class="cmp-tag">VS 临时文件分享</span>
+            <h3>为小圈子长期积累打造的私人工作台</h3>
+            <p class="cmp-vs"><span class="old">临时链接：过期失效、目录混乱、难以协作沉淀</span><span class="new">CloudHub：React 19 + D1 持久目录与配额管理</span></p>
+          </article>
         </div>
       </div>
     </section>
@@ -64,25 +93,25 @@
         </div>
 
         <div class="sell-grid">
-          <article class="sell-card reveal">
+          <article class="sell-card fx-spot reveal">
             <span class="sell-num" aria-hidden="true">01</span>
             <h3>私人，不公开</h3>
             <p>没有公开注册。账号由管理员一个一个开通，进来的人都是认识的人。这不是公开网盘，是小圈子自己的地盘。</p>
           </article>
 
-          <article class="sell-card reveal">
+          <article class="sell-card fx-spot reveal">
             <span class="sell-num" aria-hidden="true">02</span>
             <h3>管理员也看不到</h3>
             <p>隐私是设计出来的，不是口头承诺。管理员管账号、配额和存储接线，但读不到其他用户的文件，也看不到别人的密码。</p>
           </article>
 
-          <article class="sell-card reveal">
+          <article class="sell-card fx-spot reveal">
             <span class="sell-num" aria-hidden="true">03</span>
             <h3>零服务器，零运维</h3>
             <p>跑在 Cloudflare Pages 免费套餐上，元数据存 D1。没有服务器要打补丁、要续费、要半夜爬起来修。</p>
           </article>
 
-          <article class="sell-card reveal">
+          <article class="sell-card fx-spot reveal">
             <span class="sell-num" aria-hidden="true">04</span>
             <h3>为长期积累而建</h3>
             <p>项目、实验、多年攒下来的东西，都放在一个一直在线的地方。打开浏览器，登录后继续管理你的项目、实验与长期积累。</p>
@@ -153,7 +182,7 @@
     <!-- ══════════ 6. CTA 带 ══════════ -->
     <section class="cta" aria-label="去看看">
       <div class="wrap">
-        <div class="cta-panel reveal">
+        <div class="cta-panel fx-spot reveal">
           <h2>进去看看。</h2>
           <p>源码公开，站点在线。点进去，看看一台不用管的私人云盘长什么样。</p>
           <div class="cta-actions">
