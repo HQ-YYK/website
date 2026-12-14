@@ -34,7 +34,7 @@
 | 滚动入场渐清 | `.fx-reveal` + `--d` | `IntersectionObserver` 触发，带位移 + 模糊渐清 |
 | 鼠标跟随聚光灯 | `.fx-spot` | 悬停卡片时产生柔和径向光晕跟随鼠标 |
 | 3D 视差倾斜舞台 | `.fx-tilt-wrap` + `.fx-tilt` | 桌面端悬停平滑倾斜，移动端与减动效环境自动关闭 |
-| **点击放大灯箱** | `.fx-zoomable`（自动接管） | 所有 `.spot-visual`、`.cmp-visual`、`.preview-frame`、`.tour-media` 默认可点击弹出全屏高清灯箱（支持图片与矢量 SVG 放大、`Esc` 关闭），确保任何图都能点开看清 |
+| **大图横向交替展板** | `.spotlight-grid` / `.compare-grid` | 卖点与对比区采用通栏横向交替排布（大图占比 ~60% + 右侧文案，不用挤成 3 列小图），**打开页面第一眼直接看清，不依赖点击弹窗放大** |
 | 按钮扫光 & 渐变流光字 | `.fx-shimmer` / `.fx-grad-flow` | 仅用于主 CTA 与首屏主标题，保持克制不喧宾夺主 |
 
 ### 各作品页专属色系

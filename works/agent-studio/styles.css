@@ -594,3 +594,37 @@ code, pre { font-family: var(--font-mono); }
   margin-bottom: 4px;
 }
 .spot-visual svg { width: 100%; height: 100%; display: block; }
+
+/* 大图横向交替展板：打开页面直接看清，无需点击放大 */
+.spotlight-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.spot-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
+  column-gap: 32px;
+  row-gap: 12px;
+  align-content: center;
+  padding: 28px;
+}
+.spot-card .spot-visual {
+  grid-column: 1;
+  grid-row: 1 / span 4;
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  align-self: center;
+}
+.spot-card > :not(.spot-visual) { grid-column: 2; }
+.spot-card:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.48fr); }
+.spot-card:nth-child(even) .spot-visual { grid-column: 2; }
+.spot-card:nth-child(even) > :not(.spot-visual) { grid-column: 1; }
+@media (max-width: 900px) {
+  .spot-card,
+  .spot-card:nth-child(even) {
+    display: flex;
+    flex-direction: column;
+    padding: 22px;
+  }
+}
