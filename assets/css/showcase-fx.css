@@ -169,3 +169,119 @@
   .fx-reveal { opacity: 1 !important; transform: none !important; filter: none !important; }
   .fx-orb, .fx-shimmer::after, .fx-grad-flow, .fx-float, .fx-float-delay { animation: none !important; }
 }
+
+/* ---------- 点击放大灯箱（图片 + SVG 示意图通用） ---------- */
+.fx-zoomable {
+  cursor: zoom-in;
+  position: relative;
+}
+.fx-zoomable::before {
+  content: "🔍 点击放大查看";
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 4;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px;
+  color: #F4F6F9;
+  background: rgba(7, 10, 14, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transform: translateY(-2px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  pointer-events: none;
+}
+.fx-zoomable:hover::before {
+  opacity: 1;
+  transform: none;
+}
+.fx-zoomable img,
+.fx-zoomable svg {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fx-zoomable:hover img,
+.fx-zoomable:hover svg {
+  transform: scale(1.025);
+}
+
+.fx-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 4vw, 44px);
+  background: rgba(5, 7, 11, 0.88);
+  backdrop-filter: blur(14px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+.fx-lightbox.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.fx-lb-stage {
+  position: relative;
+  width: min(1120px, 94vw);
+  max-height: 84vh;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #0B0E14;
+  padding: 16px;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  transform: scale(0.96);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fx-lightbox.is-open .fx-lb-stage {
+  transform: scale(1);
+}
+.fx-lb-stage img {
+  max-width: 100%;
+  max-height: 78vh;
+  width: auto;
+  height: auto;
+  border-radius: 10px;
+}
+.fx-lb-stage svg {
+  width: min(980px, 86vw);
+  height: auto;
+  max-height: 76vh;
+  display: block;
+}
+.fx-lb-close {
+  position: fixed;
+  top: 18px;
+  right: 22px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(15, 18, 25, 0.9);
+  color: #F4F6F9;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.fx-lb-close:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: scale(1.06);
+}
+.fx-lb-caption {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #CBD5E1;
+  text-align: center;
+}
