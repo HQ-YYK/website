@@ -21,7 +21,8 @@
 ├── tools/                      # 常用软件下载与使用指南（含 guides/）
 ├── blog/                       # 博客模块（PHP + MySQL）
 ├── .git-ftp-config             # git-ftp 部署配置
-└── .git-ftp-ignore             # 部署时跳过的服务器私有/动态文件
+├── .git-ftp-ignore             # 部署时跳过的服务器私有/动态文件
+└── DESIGN.md                   # 站点视觉、广告动效与私有项目设计规范
 ```
 
 ## 本地预览
