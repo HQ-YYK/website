@@ -143,6 +143,27 @@
 
         <div class="spotlight-grid">
           <article class="spot-card fx-spot fx-reveal">
+            <div class="spot-visual" aria-hidden="true">
+              <svg viewBox="0 0 360 185" fill="none">
+                <rect x="14" y="62" width="82" height="58" rx="9" fill="#0C1412" stroke="rgba(16,185,129,0.55)"/>
+                <text x="24" y="83" fill="#6EE7B7" font-family="monospace" font-size="9" font-weight="700">INPUT</text>
+                <text x="24" y="100" fill="#F4F5F7" font-size="11" font-weight="600">brief.md</text>
+                <text x="24" y="113" fill="#6EE7B7" font-family="monospace" font-size="8.5">client_data</text>
+                <path d="M96 91 H134" stroke="#10B981" stroke-width="2"/>
+                <rect x="134" y="62" width="84" height="58" rx="9" fill="#101324" stroke="rgba(129,140,248,0.55)"/>
+                <text x="144" y="83" fill="#A5B4FC" font-family="monospace" font-size="9" font-weight="700">ALLOW ✓</text>
+                <text x="144" y="100" fill="#F4F5F7" font-size="11" font-weight="600">writer</text>
+                <text x="144" y="113" fill="#9CA3B2" font-family="monospace" font-size="8.5">claude[1m]</text>
+                <path d="M218 91 H258" stroke="#F43F5E" stroke-width="2.5" stroke-dasharray="4 3"/>
+                <circle cx="238" cy="91" r="10" fill="#2A0B14" stroke="#F43F5E" stroke-width="2"/>
+                <text x="234" y="95" fill="#FDA4AF" font-family="monospace" font-size="11" font-weight="700">✕</text>
+                <rect x="258" y="62" width="88" height="58" rx="9" fill="#220B12" stroke="#F43F5E" stroke-width="1.5"/>
+                <text x="268" y="83" fill="#FDA4AF" font-family="monospace" font-size="9" font-weight="700">BLOCKED</text>
+                <text x="268" y="100" fill="#F4F5F7" font-size="11" font-weight="600">untrusted</text>
+                <text x="268" y="113" fill="#FDA4AF" font-family="monospace" font-size="8.5">越权拒跑</text>
+                <text x="18" y="158" fill="#FDA4AF" font-family="monospace" font-size="9.5">PRIVACY ENGINE: 污点沿连线传播，保存/运行均拦截</text>
+              </svg>
+            </div>
             <span class="spot-kicker">01 · PRIVACY TAINT ENGINE</span>
             <h3>客户数据不靠自觉，靠引擎硬拦截</h3>
             <p class="spot-vs"><span class="vs-old">传统做法：人工小心翼翼别发错模型</span><span class="vs-new">我们：标记沿全链路自动传播，越权即拒跑</span></p>
@@ -150,6 +171,27 @@
           </article>
 
           <article class="spot-card fx-spot fx-reveal" style="--d:.08s">
+            <div class="spot-visual" aria-hidden="true">
+              <svg viewBox="0 0 360 185" fill="none">
+                <rect x="18" y="34" width="90" height="50" rx="9" fill="#101324" stroke="rgba(129,140,248,0.55)"/>
+                <text x="30" y="54" fill="#A5B4FC" font-family="monospace" font-size="9" font-weight="700">CLAUDE</text>
+                <text x="30" y="72" fill="#F4F5F7" font-size="11.5" font-weight="600">writer v2</text>
+                <path d="M108 59 H148" stroke="#818CF8" stroke-width="2"/>
+                <rect x="148" y="34" width="92" height="50" rx="9" fill="#220E16" stroke="rgba(244,63,94,0.55)"/>
+                <text x="160" y="54" fill="#FDA4AF" font-family="monospace" font-size="9" font-weight="700">REVIEW</text>
+                <text x="160" y="72" fill="#F4F5F7" font-size="11.5" font-weight="600">checker</text>
+                <path d="M194 84 C194 114, 63 114, 63 84" stroke="#F43F5E" stroke-width="1.8" stroke-dasharray="4 3"/>
+                <text x="98" y="109" fill="#FDA4AF" font-family="monospace" font-size="9">打回重写 (max 2)</text>
+                <path d="M240 59 H262" stroke="#F59E0B" stroke-width="2"/>
+                <rect x="262" y="24" width="84" height="100" rx="10" fill="#1E170B" stroke="rgba(245,158,11,0.6)"/>
+                <text x="272" y="45" fill="#FCD34D" font-family="monospace" font-size="9" font-weight="700">HUMAN GATE</text>
+                <rect x="272" y="58" width="64" height="22" rx="6" fill="#10B981"/>
+                <text x="285" y="73" fill="#05140F" font-size="10.5" font-weight="700">批准放行</text>
+                <rect x="272" y="88" width="64" height="22" rx="6" fill="rgba(244,63,94,0.22)" stroke="#F43F5E"/>
+                <text x="285" y="103" fill="#FDA4AF" font-size="10.5" font-weight="600">打回意见</text>
+                <text x="18" y="158" fill="#FCD34D" font-family="monospace" font-size="9.5">4 EDGE TYPES: pipeline · review · human · delegate</text>
+              </svg>
+            </div>
             <span class="spot-kicker">02 · REVIEW LOOP &amp; HUMAN GATE</span>
             <h3>天生支持“打回重写”与“人工拍板”</h3>
             <p class="spot-vs"><span class="vs-old">传统做法：一条线跑完，质量好坏全靠祈祷</span><span class="vs-new">我们：审查不通过自动打回，关键节点停下等你</span></p>
@@ -157,6 +199,22 @@
           </article>
 
           <article class="spot-card fx-spot fx-reveal" style="--d:.16s">
+            <div class="spot-visual" aria-hidden="true">
+              <svg viewBox="0 0 360 185" fill="none">
+                <rect x="16" y="24" width="328" height="72" rx="10" fill="#0B0E16" stroke="rgba(255,255,255,0.12)"/>
+                <text x="28" y="44" fill="#6EE7B7" font-family="monospace" font-size="9.5" font-weight="700">SQLITE CHECKPOINT · runs/agent-studio.db</text>
+                <rect x="28" y="56" width="88" height="28" rx="6" fill="rgba(16,185,129,0.16)" stroke="#10B981"/>
+                <text x="38" y="74" fill="#6EE7B7" font-family="monospace" font-size="10">01 ✓ CACHED</text>
+                <rect x="128" y="56" width="88" height="28" rx="6" fill="rgba(16,185,129,0.16)" stroke="#10B981"/>
+                <text x="138" y="74" fill="#6EE7B7" font-family="monospace" font-size="10">02 ✓ CACHED</text>
+                <rect x="228" y="56" width="102" height="28" rx="6" fill="rgba(56,189,248,0.18)" stroke="#38BDF8"/>
+                <text x="238" y="74" fill="#7DD3FC" font-family="monospace" font-size="10">03 ▶ RESUME</text>
+
+                <rect x="16" y="108" width="328" height="54" rx="10" fill="#0B0E16" stroke="rgba(129,140,248,0.35)"/>
+                <text x="28" y="128" fill="#A5B4FC" font-family="monospace" font-size="9.5" font-weight="700">SANDBOX PERMISSIONS</text>
+                <text x="28" y="148" fill="#9CA3B2" font-family="monospace" font-size="10">dirs: [../site] · commands: ["uv run pytest"]</text>
+              </svg>
+            </div>
             <span class="spot-kicker">03 · RESUMABLE &amp; SANDBOXED</span>
             <h3>停电断点秒续，目录命令精确锁死</h3>
             <p class="spot-vs"><span class="vs-old">传统做法：中途断掉从头再花一遍 Token</span><span class="vs-new">我们：SQLite 全程审计落盘，只跑没做完的步</span></p>

@@ -134,6 +134,25 @@
 
         <div class="spotlight-grid">
           <article class="spot-card fx-spot fx-reveal">
+            <div class="spot-visual" aria-hidden="true">
+              <svg viewBox="0 0 360 185" fill="none">
+                <rect x="14" y="22" width="332" height="142" rx="10" fill="#080C14" stroke="rgba(56,189,248,0.28)"/>
+                <text x="26" y="42" fill="#7DD3FC" font-family="monospace" font-size="9.5" font-weight="700">WS SUSPEND &amp; RESUME · SAME SOCKET</text>
+                <rect x="26" y="56" width="90" height="36" rx="7" fill="rgba(56,189,248,0.14)" stroke="#38BDF8"/>
+                <text x="36" y="72" fill="#BAE6FD" font-family="monospace" font-size="9">invocation.req</text>
+                <text x="36" y="85" fill="#9CA6B8" font-family="monospace" font-size="8.5">挂起当前 run</text>
+                <path d="M116 74 H136" stroke="#F59E0B" stroke-width="2"/>
+                <rect x="136" y="56" width="88" height="36" rx="7" fill="rgba(245,158,11,0.14)" stroke="#F59E0B"/>
+                <text x="146" y="72" fill="#FDE68A" font-family="monospace" font-size="9">tool_calls</text>
+                <text x="146" y="85" fill="#9CA6B8" font-family="monospace" font-size="8.5">Agent 执行工具</text>
+                <path d="M224 74 H244" stroke="#10B981" stroke-width="2"/>
+                <rect x="244" y="56" width="90" height="36" rx="7" fill="rgba(16,185,129,0.14)" stroke="#10B981"/>
+                <text x="254" y="72" fill="#A7F3D0" font-family="monospace" font-size="9">role: "tool"</text>
+                <text x="254" y="85" fill="#9CA6B8" font-family="monospace" font-size="8.5">同连接续跑</text>
+                <rect x="26" y="108" width="308" height="38" rx="7" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)"/>
+                <text x="38" y="131" fill="#6EE7B7" font-family="monospace" font-size="10">✓ 流式 / 非流式 / 多步链式 tool_calls 全支持</text>
+              </svg>
+            </div>
             <span class="spot-kicker">01 · NATIVE TOOL CALLS</span>
             <h3>真 WebSocket 挂起续跑，不是 Prompt 假模拟</h3>
             <p class="spot-vs"><span class="vs-old">常见逆向插件：不支持工具调用或频频格式错乱</span><span class="vs-new">我们：原生 connector 设备 + 同 WS 挂起续跑</span></p>
@@ -141,6 +160,23 @@
           </article>
 
           <article class="spot-card fx-spot fx-reveal" style="--d:.08s">
+            <div class="spot-visual" aria-hidden="true">
+              <svg viewBox="0 0 360 185" fill="none">
+                <rect x="14" y="22" width="154" height="142" rx="10" fill="#09111B" stroke="rgba(56,189,248,0.45)"/>
+                <text x="26" y="42" fill="#7DD3FC" font-family="monospace" font-size="9" font-weight="700">ISOLATED TEMP CDP</text>
+                <text x="26" y="68" fill="#E5E7EB" font-family="monospace" font-size="10">--user-data-dir=/tmp</text>
+                <text x="26" y="92" fill="#6EE7B7" font-family="monospace" font-size="10">127.0.0.1 随机端口</text>
+                <text x="26" y="116" fill="#FCD34D" font-family="monospace" font-size="10">严域白名单取 Cookie</text>
+                <text x="26" y="142" fill="#7DD3FC" font-family="monospace" font-size="10">🗑 登完立即关窗删目录</text>
+
+                <rect x="184" y="22" width="162" height="142" rx="10" fill="#130D12" stroke="rgba(255,255,255,0.14)" stroke-dasharray="4 3"/>
+                <text x="196" y="42" fill="#9CA6B8" font-family="monospace" font-size="9" font-weight="700">YOUR DAILY SYSTEM</text>
+                <text x="196" y="76" fill="#64748B" font-family="monospace" font-size="10">🔒 日常 Chrome 配置</text>
+                <text x="196" y="102" fill="#64748B" font-family="monospace" font-size="10">🔒 macOS Keychain</text>
+                <text x="196" y="128" fill="#64748B" font-family="monospace" font-size="10">🔒 Windows DPAPI</text>
+                <text x="196" y="150" fill="#6EE7B7" font-family="monospace" font-size="9.5">ZERO TOUCH · 绝不触碰</text>
+              </svg>
+            </div>
             <span class="spot-kicker">02 · ZERO-TRACE CDP SIGN-IN</span>
             <h3>一键隔离登录，绝不碰你日常浏览器</h3>
             <p class="spot-vs"><span class="vs-old">常见方案：读系统钥匙串 / 扫日常 Chrome 数据库</span><span class="vs-new">我们：全新临时目录 + 127.0.0.1 回环，用完即焚</span></p>
@@ -148,6 +184,21 @@
           </article>
 
           <article class="spot-card fx-spot fx-reveal" style="--d:.16s">
+            <div class="spot-visual" aria-hidden="true">
+              <svg viewBox="0 0 360 185" fill="none">
+                <rect x="16" y="22" width="328" height="64" rx="10" fill="#09101A" stroke="rgba(56,189,248,0.35)"/>
+                <text x="28" y="42" fill="#7DD3FC" font-family="monospace" font-size="9.5" font-weight="700">PER-ACCOUNT SERIAL LOCK · 杜绝并发串模</text>
+                <rect x="28" y="52" width="132" height="24" rx="6" fill="rgba(56,189,248,0.14)" stroke="#38BDF8"/>
+                <text x="38" y="68" fill="#BAE6FD" font-family="monospace" font-size="9.5">1. PUT 切换目标档位</text>
+                <path d="M160 64 H188" stroke="#6EE7B7" stroke-width="2"/>
+                <rect x="188" y="52" width="144" height="24" rx="6" fill="rgba(16,185,129,0.14)" stroke="#10B981"/>
+                <text x="198" y="68" fill="#A7F3D0" font-family="monospace" font-size="9.5">2. POST 发消息后解锁</text>
+
+                <rect x="16" y="100" width="328" height="64" rx="10" fill="#0F1118" stroke="rgba(245,158,11,0.35)"/>
+                <text x="28" y="120" fill="#FCD34D" font-family="monospace" font-size="9.5" font-weight="700">TRANSPORT RESILIENCE · 断线自动补齐</text>
+                <text x="28" y="146" fill="#E5E7EB" font-family="monospace" font-size="10">WS event.push ──(drop)──▶ HTTP Polling Catch-up ✓</text>
+              </svg>
+            </div>
             <span class="spot-kicker">03 · CONCURRENCY &amp; FALLBACK</span>
             <h3>按账号持锁防串模，断线无缝 HTTP 兜底</h3>
             <p class="spot-vs"><span class="vs-old">常见痛点：并发请求串模型、WS 断线直接报错</span><span class="vs-new">我们：串行锁切档 + 自动轮询补齐 + 限流透传</span></p>
